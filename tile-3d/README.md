@@ -28,6 +28,11 @@ image's pixels.
    angle. Crop it to the tile, save it at 400 × 400 as WebP, and give it a transparent
    background.
 
+`turn` (0–3) sets how many quarter turns clockwise the first tile of the floor
+preview's 2 × 2 block gets. The other three each turn one more quarter clockwise,
+so the motifs meet corner to corner. The current values were picked by checking which start lines up the
+edges best.
+
 `cat` is `"flooring"` for every tile for now. The Railing tab shows "No railing tiles
 yet" until some are marked `"railing"`. `rooms` lists room photos for the strip under
 the floor preview. Only Vanamottu has them so far, and the strip is hidden for tiles

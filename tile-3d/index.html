@@ -122,13 +122,13 @@
 .seg{display:flex;gap:6px}
 .seg button{border:0;min-height:44px;padding:0 18px;border-radius:22px;background:rgba(255,255,255,.2);font-size:16px}
 .seg button[aria-pressed=true]{background:rgba(255,255,255,.6);color:#3b5a2c;font-weight:600}
-.repeat{aspect-ratio:1;border-radius:14px;background:0 0/25% 25%;transition:background-size .5s}
+.repeat{aspect-ratio:1;border-radius:14px;background:0 0/50% 50%;transition:background-size .5s}
 @media(max-width:760px){.floor{grid-template-columns:1fr}}
 </style>
 <section class="wrap floor">
  <div>
   <h2>Laid out on a floor</h2>
-  <p class="lead" id="floorlead">One motif becomes a pattern. See how the tile repeats across a floor, joint to joint.</p>
+  <p class="lead">Four tiles meet corner to corner, each turned a quarter clockwise from the one before. Together they make the larger pattern.</p>
   <div class="seg" id="seg">
    <button aria-pressed="false" data-n="2">2 × 2</button>
    <button aria-pressed="true" data-n="4">4 × 4</button>
@@ -186,9 +186,8 @@ const desc=document.getElementById('desc');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 desc.innerHTML=steps.map(([k,p])=>`<p>${k?`<span class="k">${esc(k)}</span>`:''}${esc(p)}</p>`).join('');
 const imgSrc='tiles/'+GT.slug+'.jpg';
-document.getElementById('tname').textContent=GT.name;document.getElementById('floorlead').textContent=`One motif becomes a pattern. See how ${GT.name} repeats across a floor, joint to joint.`;document.getElementById('tml').textContent=GT.ml;
+document.getElementById('tname').textContent=GT.name;document.getElementById('tml').textContent=GT.ml;
 document.querySelector('#c').setAttribute('aria-label',`3D model of the ${GT.name} tile. Drag to rotate.`);
-document.getElementById('repeat').style.backgroundImage=`url("${imgSrc}")`;
 document.getElementById('repeat').setAttribute('aria-label',`The ${GT.name} tile repeated in a grid`);
 if(GT.rooms&&GT.rooms.length){const rs=document.getElementById('rooms');rs.setAttribute('aria-label',`${GT.name} in a room`);
  rs.innerHTML=[0,1,2,3,4].map(i=>`<img src="${esc(GT.rooms[i%GT.rooms.length])}" alt="${i<GT.rooms.length?esc(GT.name)+' tiles in a room':''}">`).join('');document.getElementById('roomsec').hidden=false}
@@ -199,7 +198,7 @@ const ps=[...desc.children];
 
 const rep=document.getElementById('repeat');
 document.getElementById('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));rep.style.backgroundSize=`${100/b.dataset.n}% ${100/b.dataset.n}%`});
+ document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));rep.style.backgroundSize=`${200/b.dataset.n}% ${200/b.dataset.n}%`});
 
 const toast=document.getElementById('toast');
 document.getElementById('share').addEventListener('click',async()=>{
@@ -258,7 +257,7 @@ function build(){
  const pig=[side(strip(u=>[1,1-u])),side(strip(u=>[0,u])),gloss({map:top}),sand,side(strip(u=>[u,1])),side(strip(u=>[1-u,0]))];
  [[PIG,pig,BASE],[BASE,sand,0]].forEach(([h,m,y0])=>{const mesh=new THREE.Mesh(new THREE.BoxGeometry(S,h,S),m);mesh.userData.base=y0+h/2-T/2;mesh.position.y=mesh.userData.base;tile.add(mesh);layers.push(mesh)});
  document.getElementById('load').remove();
- setGround(img);
+ setGround(img);setFloor(img);
  resize();requestAnimationFrame(loop);
 }
 
@@ -295,6 +294,13 @@ function setGround(src){
  if(GT.bg)return;
  const r=tileGround(src);if(!r)return;
  const rs=document.documentElement.style;rs.setProperty('--bg',hex(r.bg));rs.setProperty('--bg-line',hex(r.line));
+}
+
+// floor preview: a 2x2 block (each tile a quarter turn clockwise from the one before), repeated
+function setFloor(src){
+ const s=400,c=document.createElement('canvas');c.width=c.height=2*s;const g=c.getContext('2d'),t=GT.turn||0;
+ [[0,0],[1,0],[1,1],[0,1]].forEach(([x,y],k)=>{g.save();g.translate(x*s+s/2,y*s+s/2);g.rotate((t+k)*Math.PI/2);g.drawImage(src,-s/2,-s/2,s,s);g.restore()});
+ document.getElementById('repeat').style.backgroundImage=`url(${c.toDataURL('image/jpeg',.9)})`;
 }
 
 // where the tile sits: centred on wide cards (overlapping the title, as designed); on narrow ones, in the gap between title and facts
