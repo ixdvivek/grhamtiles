@@ -8,8 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300;400;500;600&family=Vidaloka&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="concept.css">
-<style>body{--bg:#84a76f;--bg-line:#cfdcc6}</style>
+<style>body{--bg:#889b7c;--bg-line:#c1cdba}</style>
 </head>
+<!-- Page ground: worked out from the tile image (see tileGround in the script). To fix a colour by hand, set data-bg="#rrggbb" here. -->
 <body>
 
 <header class="hdr">
@@ -243,7 +244,42 @@ function build(){
  const pig=[side(strip(u=>[1,1-u])),side(strip(u=>[0,u])),gloss({map:top}),sand,side(strip(u=>[u,1])),side(strip(u=>[1-u,0]))];
  [[PIG,pig,BASE],[BASE,sand,0]].forEach(([h,m,y0])=>{const mesh=new THREE.Mesh(new THREE.BoxGeometry(S,h,S),m);mesh.userData.base=y0+h/2-T/2;mesh.position.y=mesh.userData.base;tile.add(mesh);layers.push(mesh)});
  document.getElementById('load').remove();
+ setGround(img);
  resize();requestAnimationFrame(loop);
+}
+
+/* Background rule: a soft (pastel) tone of the tile's main colour, as light as it can be
+   while white text still has at least 3:1 contrast on it.
+   1. Find the main colour: the most common hue among the tile's coloured pixels
+      (near-greys, near-blacks and near-whites are ignored).
+   2. Keep that hue, set a soft chroma (OKLCH C = 0.085, like the design's green),
+      never more than 60% of the tile's own chroma, so the ground stays quieter than the tile.
+   3. Raise lightness as far as possible while white text stays at 3:1 or more.
+   4. If that lands close to the tile's main colour in lightness (the tile would blend in),
+      drop the chroma further so the ground turns a soft, nearly neutral tint of the hue. */
+const lin=c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4,unlin=c=>{c=Math.min(1,Math.max(0,c));return c<=.0031308?12.92*c:1.055*c**(1/2.4)-.055};
+const toLab=(r,g,b)=>{[r,g,b]=[r,g,b].map(lin);const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),q=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
+ return [.2104542553*l+.793617785*m-.0040720468*q,1.9779984951*l-2.428592205*m+.4505937099*q,.0259040371*l+.7827717662*m-.808675766*q]};
+const fromLab=(L,a,b)=>{const l=(L+.3963377774*a+.2158037573*b)**3,m=(L-.1055613458*a-.0638541728*b)**3,q=(L-.0894841775*a-1.291485548*b)**3;
+ return [4.0767416621*l-3.3077115913*m+.2309699292*q,-1.2684380046*l+2.6097574011*m-.3413193965*q,-.0041960863*l-.7034186147*m+1.707614701*q].map(unlin)};
+const lum=rgb=>{const [r,g,b]=rgb.map(lin);return .2126*r+.7152*g+.0722*b},onWhite=rgb=>1.05/(lum(rgb)+.05);
+const hex=rgb=>'#'+rgb.map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('');
+function tileGround(src,target=3,C=.085){
+ const n=100,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d');g.drawImage(src,0,0,n,n);
+ const d=g.getImageData(0,0,n,n).data,bins={};
+ for(let i=0;i<d.length;i+=4){const [L,a,b]=toLab(d[i]/255,d[i+1]/255,d[i+2]/255),ch=Math.hypot(a,b);if(ch<.04||L<.2||L>.95)continue;
+  const h=Math.floor(((Math.atan2(b,a)*180/Math.PI)+360)%360/15),k=bins[h]||(bins[h]=[0,0,0,0]);k[0]++;k[1]+=a;k[2]+=b;k[3]+=L}
+ const top=Object.values(bins).sort((x,y)=>y[0]-x[0])[0];if(!top)return null;
+ const H=Math.atan2(top[2],top[1]),mainC=Math.hypot(top[1],top[2])/top[0],mainL=top[3]/top[0];
+ const fit=C=>{let lo=.3,hi=.95;for(let i=0;i<30;i++){const mid=(lo+hi)/2;onWhite(fromLab(mid,C*Math.cos(H),C*Math.sin(H)))>=target?lo=mid:hi=mid}return lo};
+ C=Math.min(C,mainC*.6);let lo=fit(C);
+ if(Math.abs(lo-mainL)<.12){C=Math.min(C,.035);lo=fit(C)}
+ return {bg:fromLab(lo,C*Math.cos(H),C*Math.sin(H)),line:fromLab(Math.min(.9,lo+.17),C*.6*Math.cos(H),C*.6*Math.sin(H))};
+}
+function setGround(src){
+ const fixed=document.body.dataset.bg;if(fixed){document.body.style.setProperty('--bg',fixed);return}
+ const r=tileGround(src);if(!r)return;
+ document.body.style.setProperty('--bg',hex(r.bg));document.body.style.setProperty('--bg-line',hex(r.line));
 }
 
 // where the tile sits: centred on wide cards (overlapping the title, as designed); on narrow ones, in the gap between title and facts
