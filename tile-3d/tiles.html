@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grham Tiles — Our tile collections</title>
+<meta name="claude:search" content="The tile listing page for Grham Tiles: a grid of handmade cement tile cards on a warm taupe ground, each with a 3D render of the tile, its English name and its Malayalam name. Filter tabs switch between all tiles, flooring and railing; each card opens the tile's 3D product page. Ends with call and WhatsApp buttons and a navy footer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300;400;500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="concept.css">
+<style>body{--bg:#9b8b85;--bg-line:#cdc2bd}</style>
+</head>
+<body>
+
+<header class="hdr">
+ <a class="brand" href="tiles.html" aria-label="Grham Tiles, all tiles"><img src="logo.svg" alt="Grham Tiles"></a>
+ <nav aria-label="Primary">
+  <a href="tiles.html" aria-current="page"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="lbl-t">Tiles</span></a>
+  <div class="pillcell"><a class="pill" href="#call" style="display:flex;align-items:center">Contact</a></div>
+  <button class="menu" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16M4 12h16M4 19h16"/></svg></button>
+ </nav>
+</header>
+
+<style>
+.intro{text-align:center;padding:40px 0 32px}
+.intro p{margin:0 auto 24px;max-width:50ch}
+.tabs{display:inline-flex;gap:6px}
+.tabs button{border:0;min-height:44px;padding:0 18px;border-radius:22px;background:rgba(255,255,255,.2);font-size:16px}
+.tabs button[aria-pressed=true]{background:rgba(255,255,255,.6);color:#43312a;font-weight:600}
+.grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.empty{grid-column:1/-1;background:#fff;padding:64px 24px;text-align:center;color:#43312a}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card-t{padding:20px}.card-t b{font-size:17px}}
+</style>
+<main class="wrap">
+ <section class="intro">
+  <h2 style="margin-bottom:16px">Our Tile Collections</h2>
+  <p>Every tile hand-poured in Kerala, inspired by the 150-year Athangudi tradition. Eight designs, in stock and made to order.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Filter tiles">
+   <button aria-pressed="true" data-c="all">All Tiles</button>
+   <button aria-pressed="false" data-c="flooring">Flooring</button>
+   <button aria-pressed="false" data-c="railing">Railing</button>
+  </div>
+ </section>
+ <div class="cards grid" id="grid"></div>
+ <p class="note" style="margin:14px 0 120px">Placeholder: every card shows Vanamottu until the other tiles are added.</p>
+</main>
+
+<section class="call" id="call" aria-label="Get in touch">
+ <a href="tel:+910000000000">Call Us</a>
+ <a href="https://wa.me/910000000000">WhatsApp</a>
+</section>
+
+<footer class="ftr">
+ <div class="wrap">
+  <div class="cols">
+   <div><img src="logo-footer.svg" alt="Grham Tiles"><p>Handmade tiles from Kerala, inspired by the Athangudi craft. Bringing tradition to your doorstep.</p></div>
+   <div><h3>Explore</h3><ul><li><a href="tiles.html">Tiles</a></li><li><a href="../services.html">Services</a></li><li><a href="../portfolio.html">Portfolio</a></li><li><a href="../blog.html">Blog</a></li></ul></div>
+   <div><h3>Studio</h3><ul><li><a href="../about.html">About</a></li><li><a href="../about.html">The making process</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
+   <div><h3>Reach us</h3><ul><li><a href="tel:+910000000000">+91 00000 00000</a></li><li><a href="mailto:hello@grhamtiles.in">hello@grhamtiles.in</a></li><li>Kerala, India</li></ul></div>
+  </div>
+  <div class="base"><span>© 2026 Grham Home Decors</span><span>Handmade in Kerala</span></div>
+ </div>
+</footer>
+
+<script>
+{
+// One entry per tile. Until the other designs are added, all 15 cards are Vanamottu (flooring).
+const tiles=Array.from({length:15},()=>({name:'Vanamottu',ml:'ml-small.svg',mlText:'വാനമൊട്ട്',img:'tile-thumb.png',href:'index.html',cat:'flooring'}));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const grid=document.getElementById('grid');
+function show(c){
+ const list=tiles.filter(t=>c==='all'||t.cat===c);
+ grid.innerHTML=list.length?list.map(t=>`<a class="card-t" href="${esc(t.href)}"><img class="t" src="${esc(t.img)}" alt="${esc(t.name)} tile"><b>${esc(t.name)}</b><img class="m" src="${esc(t.ml)}" alt="${esc(t.mlText)}" lang="ml"></a>`).join('')
+  :`<div class="empty">No ${esc(c)} tiles yet.</div>`;
+}
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));show(b.dataset.c)});
+show('all');
+}
+</script>
+</body>
+</html>
