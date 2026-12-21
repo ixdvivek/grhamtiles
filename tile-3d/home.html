@@ -9,6 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300;400;500;600&family=Vidaloka&family=DM+Sans:wght@400;500&family=Arima:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="concept.css">
 <script src="tiles.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="content.js"></script>
 <style>
 body{--bg:#f3eee4;background:#fff;color:#1c1a17}
 </style>
@@ -19,7 +21,7 @@ body{--bg:#f3eee4;background:#fff;color:#1c1a17}
  <a class="brand" href="home.html" aria-label="Grham Tiles home"><img src="logo.svg" alt="Grham Tiles"></a>
  <nav aria-label="Primary">
   <a href="tiles.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="lbl-t">Tiles</span></a>
-  <div class="pillcell"><a class="pill" href="#call" style="display:flex;align-items:center">Contact</a></div>
+  <div class="pillcell"><a class="pill" href="contact.html" style="display:flex;align-items:center">Contact</a></div>
   <button class="menu" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16M4 12h16M4 19h16"/></svg></button>
  </nav>
 </header>
@@ -43,10 +45,10 @@ body{--bg:#f3eee4;background:#fff;color:#1c1a17}
    <h1>Bringing tradition to your doorstep.</h1>
    <a class="btn" href="tiles.html">Explore the Collection</a>
   </div>
-  <a class="post" href="../blog.html">
+  <a class="post" id="hpost" href="blog.html">
    <div class="ph" aria-hidden="true"></div>
-   <small>Dec 26, 2026</small>
-   <b>Flooring materials and their impact on our body</b>
+   <small></small>
+   <b>From the workshop</b>
   </a>
  </div>
 </section>
@@ -97,19 +99,15 @@ body{--bg:#f3eee4;background:#fff;color:#1c1a17}
 <section class="box ways">
  <div class="head"><p class="kick">What we do</p><h2>Three ways to work with us</h2></div>
  <div class="three">
-  <article class="way"><div class="sw" style="background:#2a6b63"></div><div><h3>Export</h3><p>Packed and shipped worldwide. We handle crating, documentation, and door delivery for international orders.</p><a href="#call">Ask about export →</a></div></article>
-  <article class="way"><div class="sw" style="background:#d8a13b"></div><div><h3>Paving</h3><p>Our own layers travel to your site. Traditional lime-bed laying for courtyards, verandahs, and full homes.</p><a href="#call">Ask about paving →</a></div></article>
-  <article class="way"><div class="sw" style="background:#5c4033"></div><div><h3>Oxide flooring</h3><p>Seamless pigmented floors — the same oxides, poured wall to wall by the hands that make our tiles.</p><a href="#call">Ask about oxide floors →</a></div></article>
+  <article class="way"><div class="sw" style="background:#2a6b63"></div><div><h3>Export</h3><p>Packed and shipped worldwide. We handle crating, documentation, and door delivery for international orders.</p><a href="contact.html?service=Export">Ask about export →</a></div></article>
+  <article class="way"><div class="sw" style="background:#d8a13b"></div><div><h3>Paving</h3><p>Our own layers travel to your site. Traditional lime-bed laying for courtyards, verandahs, and full homes.</p><a href="contact.html?service=Paving">Ask about paving →</a></div></article>
+  <article class="way"><div class="sw" style="background:#5c4033"></div><div><h3>Oxide flooring</h3><p>Seamless pigmented floors — the same oxides, poured wall to wall by the hands that make our tiles.</p><a href="contact.html?service=Oxide%20flooring">Ask about oxide floors →</a></div></article>
  </div>
 </section>
 
 <section class="box laid">
- <div class="headrow"><div><p class="kick">Recent work</p><h2>Floors we've laid</h2></div><a class="more-link" href="../portfolio.html">Full portfolio →</a></div>
- <div class="three">
-  <article class="job"><div class="sw" style="background:#2e5e4e"></div><h3>Courtyard restoration</h3><small>Fort Kochi</small><div class="chips"><span>Kolam</span><span>Periwinkle Border</span></div></article>
-  <article class="job"><div class="sw" style="background:#d8a13b"></div><h3>Weekend home verandah</h3><small>Wayanad</small><div class="chips"><span>Daffodil Dot</span></div></article>
-  <article class="job"><div class="sw" style="background:#56618f"></div><h3>Heritage café floor</h3><small>Alleppey</small><div class="chips"><span>Emerald Star</span><span>Coffee Field</span></div></article>
- </div>
+ <div class="headrow"><div><p class="kick">Recent work</p><h2>Floors we've laid</h2></div><a class="more-link" href="portfolio.html">Full portfolio →</a></div>
+ <div class="three" id="jobs"></div>
 </section>
 
 <section class="heritage">
@@ -124,19 +122,19 @@ body{--bg:#f3eee4;background:#fff;color:#1c1a17}
 </section>
 
 <section class="call" id="call" aria-label="Get in touch">
- <a href="tel:+910000000000">Call Us</a>
- <a href="https://wa.me/910000000000">WhatsApp</a>
+ <a href="tel:+918089919555">Call Us</a>
+ <a href="https://wa.me/918089919555">WhatsApp</a>
 </section>
 
 <footer class="ftr">
  <div class="wrap">
   <div class="cols">
    <div><img src="logo-footer.svg" alt="Grham Tiles"><p>Handmade tiles from Kerala, inspired by the Athangudi craft. Bringing tradition to your doorstep.</p></div>
-   <div><h3>Explore</h3><ul><li><a href="tiles.html">Tiles</a></li><li><a href="../services.html">Services</a></li><li><a href="../portfolio.html">Portfolio</a></li><li><a href="../blog.html">Blog</a></li></ul></div>
-   <div><h3>Studio</h3><ul><li><a href="about.html">About</a></li><li><a href="about.html">The making process</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
-   <div><h3>Reach us</h3><ul><li><a href="tel:+910000000000">+91 00000 00000</a></li><li><a href="mailto:hello@grhamtiles.in">hello@grhamtiles.in</a></li><li>Kerala, India</li></ul></div>
+   <div><h3>Explore</h3><ul><li><a href="tiles.html">Tiles</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="blog.html">Blog</a></li></ul></div>
+   <div><h3>Studio</h3><ul><li><a href="about.html">About</a></li><li><a href="about.html">The making process</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+   <div><h3>Reach us</h3><ul><li><a href="tel:+918089919555">+91 80899 19555</a></li><li><a href="mailto:hello@grhamtiles.com">hello@grhamtiles.com</a></li><li>Kerala, India</li></ul></div>
   </div>
-  <div class="base"><span>© 2026 Grham Home Decors</span><span>Handmade in Kerala</span></div>
+  <div class="base"><span>© 2026 Grham Home Decors</span><span><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · Handmade in Kerala</span></div>
  </div>
 </footer>
 
@@ -144,6 +142,11 @@ body{--bg:#f3eee4;background:#fff;color:#1c1a17}
 {
 // featured tiles: the first ten in tiles.js
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// recent floors: the first three projects from the site's data (Sanity, or its built-in fallback)
+GC.ready(()=>{document.getElementById('jobs').innerHTML=(window.GRHAM_PROJECTS||[]).slice(0,3).map(GC.jobCard).join('')});
+// hero card: the newest blog post
+GC.ready(()=>{const p=(window.GRHAM_POSTS||[])[0];if(!p)return;const a=document.getElementById('hpost');a.href='blog-article.html?post='+encodeURIComponent(p.slug);
+ a.querySelector('.ph').setAttribute('style',GC.media(p.swatch,p.image)+';background-size:cover;background-position:center');a.querySelector('small').textContent=p.date||'';a.querySelector('b').textContent=p.title});
 document.getElementById('feat').innerHTML=(window.GRHAM_CONCEPT_TILES||[]).slice(0,10).map(t=>`<a class="card-t" href="index.html#${esc(t.slug)}"><img class="t" src="thumbs/${esc(t.slug)}.webp" alt="${esc(t.name)} tile" loading="lazy"><b>${esc(t.name)}</b><span class="m" lang="ml">${esc(t.ml)}</span></a>`).join('');
 }
 </script>

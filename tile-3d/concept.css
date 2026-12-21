@@ -99,3 +99,29 @@ h2{font-weight:400;font-size:clamp(30px,3vw,40px);line-height:1.2;margin:0 0 12p
 .smenu :focus-visible{outline:2px solid var(--navy);outline-offset:3px}
 html.smenu-open{overflow:hidden}
 @media(max-width:640px){.smenu-panel{right:16px;top:12px}.smenu-a{padding:20px 24px 28px}.smenu-main a{font-size:28px}.smenu-b{padding:24px;gap:8px}.smenu-b a,.smenu-b span{font-size:14px}}
+
+/* oxide tokens from the main site (assets/css/tokens/colors.css); data.js swatches name these */
+:root{--ivory:#F3EEE4;--oxide-cherry:#9E3039;--oxide-coffee:#5C4033;--oxide-daffodil:#E5C468;--oxide-emerald:#2E5E4E;--oxide-mustard:#D8A13B;--oxide-periwinkle:#56618F;--oxide-teal:#2A6B63;--oxide-thara:#3E7A70}
+
+/* inner pages: hero, cards, forms, long text */
+.light{--bg:#f3eee4;background:#fff;color:#1c1a17}
+.phero{padding-block:clamp(48px,7vw,104px) clamp(32px,4vw,56px)}
+.phero h1{margin:0 0 20px;font:400 clamp(34px,3.4vw,48px)/1.08 Vidaloka,Georgia,serif;text-transform:uppercase;max-width:16em}
+.phero p.lede{margin:0;font-size:17px;max-width:58ch;color:#3b3833}
+.media{border-radius:12px;background-size:cover;background-position:center;display:block}
+.soon{display:flex;align-items:flex-end;padding:14px 16px;color:rgba(255,255,255,.85);font-size:12px;letter-spacing:.04em}
+a.job{text-decoration:none;color:inherit;display:block}
+a.job:hover h3{text-decoration:underline;text-underline-offset:3px}
+.job .media{height:auto;aspect-ratio:3/2}
+.pill-dark{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 32px;border-radius:100px;background:#222;color:#fff;text-decoration:none;font-size:15px;border:0}
+.pill-dark:hover{background:#000}
+.band{background:#f3eee4;text-align:center;padding:clamp(64px,8vw,112px) 16px}
+.band img{width:28px;height:28px;display:block;margin:0 auto 20px}
+.band h2{margin-bottom:10px}
+.band p{margin:0 auto 28px;max-width:52ch}
+a.post-c{display:block;text-decoration:none;color:inherit}
+.post-c .media{aspect-ratio:3/2}
+.post-c small{display:block;margin:16px 0 6px;font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#979797}
+.post-c h3{margin:0 0 8px;font-weight:500;font-size:20px;line-height:1.3}
+.post-c p{margin:0;font-size:14px;color:#3b3833}
+a.post-c:hover h3{text-decoration:underline;text-underline-offset:3px}

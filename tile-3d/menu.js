@@ -6,12 +6,12 @@
   const main = [
     ['Home', 'home.html'],
     ['Our Tiles', 'tiles.html', ['index.html']],
-    ['Portfolio', '../portfolio.html'],
-    ['Services', '../services.html'],
+    ['Portfolio', 'portfolio.html', ['portfolio-detail.html']],
+    ['Services', 'services.html'],
     ['About Grham', 'about.html'],
-    ['Contact Us', '../contact.html'],
+    ['Contact Us', 'contact.html', ['thank-you.html']],
   ];
-  const small = [['Blog', '../blog.html'], ['Privacy', '../privacy.html'], ['Terms & Conditions', '../terms.html']];
+  const small = [['Blog', 'blog.html'], ['Privacy', 'privacy.html'], ['Terms & Conditions', 'terms.html']];
   // social profiles: add each URL when known; entries without one show as plain text
   const social = [
     ['Facebook', '', '<circle cx="12" cy="12" r="9"/><path d="M13.5 21v-7h2.5l.5-3h-3V9.5c0-.9.4-1.5 1.6-1.5H16.6V5.3c-.3 0-1.3-.1-2.4-.1-2.4 0-3.8 1.4-3.8 4V11H8v3h2.4v7"/>'],

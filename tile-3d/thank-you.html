@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grham Tiles — Enquiry sent</title>
+<meta name="claude:search" content="The confirmation page shown after sending an enquiry to Grham Tiles: the studio mark, the line Got it, we will be in touch, a note that replies come within two working days, and a button to keep browsing tiles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300;400;500;600&family=Vidaloka&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="concept.css">
+</head>
+<body class="light">
+
+<header class="hdr">
+ <a class="brand" href="home.html" aria-label="Grham Tiles home"><img src="logo.svg" alt="Grham Tiles"></a>
+ <nav aria-label="Primary">
+  <a href="tiles.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="lbl-t">Tiles</span></a>
+  <div class="pillcell"><a class="pill" href="contact.html" style="display:flex;align-items:center">Contact</a></div>
+  <button class="menu" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16M4 12h16M4 19h16"/></svg></button>
+ </nav>
+</header>
+<script src="menu.js" defer></script>
+<section class="box" style="text-align:center;padding-block:clamp(80px,12vw,160px)">
+ <img src="mark.svg" alt="" style="width:40px;height:40px;display:block;margin:0 auto 24px">
+ <p class="kick" style="justify-content:center">Enquiry sent</p>
+ <h1 id="h" style="margin:0 auto 16px;font:400 clamp(32px,3.4vw,48px)/1.1 Vidaloka,Georgia,serif;text-transform:uppercase;max-width:16em">Got it — we'll be in touch.</h1>
+ <p style="margin:0 auto 32px;max-width:48ch">We reply within two working days, usually sooner, with pricing and sample options for your space.</p>
+ <a class="pill-dark" href="tiles.html">Keep browsing tiles</a>
+</section>
+
+<section class="call" id="call" aria-label="Get in touch">
+ <a href="tel:+918089919555">Call Us</a>
+ <a href="https://wa.me/918089919555">WhatsApp</a>
+</section>
+
+<footer class="ftr">
+ <div class="wrap">
+  <div class="cols">
+   <div><img src="logo-footer.svg" alt="Grham Tiles"><p>Handmade tiles from Kerala, inspired by the Athangudi craft. Bringing tradition to your doorstep.</p></div>
+   <div><h3>Explore</h3><ul><li><a href="tiles.html">Tiles</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="blog.html">Blog</a></li></ul></div>
+   <div><h3>Studio</h3><ul><li><a href="about.html">About</a></li><li><a href="about.html">The making process</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+   <div><h3>Reach us</h3><ul><li><a href="tel:+918089919555">+91 80899 19555</a></li><li><a href="mailto:hello@grhamtiles.com">hello@grhamtiles.com</a></li><li>Kerala, India</li></ul></div>
+  </div>
+  <div class="base"><span>© 2026 Grham Home Decors</span><span><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · Handmade in Kerala</span></div>
+ </div>
+</footer>
+
+<script>
+{
+const a=new URLSearchParams(location.search).get('about');if(a)document.getElementById('h').textContent=`Got it — we'll be in touch about ${a}.`;
+}
+</script>
+</body>
+</html>

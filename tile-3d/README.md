@@ -10,6 +10,13 @@ Figma. They don't use the site's shared CSS/JS yet.
 - `index.html#<slug>`: tile detail page ("Grham Concept – tile detail") for one tile,
   for example `index.html#verbana`. Without a slug it shows Vanamottu. The tile is a
   live 3D model (three.js from jsDelivr).
+- `services.html`, `portfolio.html`, `portfolio-detail.html?project=<slug>`, `blog.html`,
+  `blog-article.html?post=<slug>`, `contact.html`, `thank-you.html`, `terms.html`, `privacy.html`:
+  the rest of the site in the same theme. Projects and posts come from the site's own
+  `../assets/js/data.js` (Sanity, with its built-in fallback), so anything added in the Studio
+  shows up here too. `content.js` has the card helpers. The contact form works as on the
+  current site: it shows what the visitor is asking about (`?tile=`, `?service=`, `?project=`)
+  and goes to the thank-you page without sending anything yet.
 - `tiles.js`: the catalogue. There's one entry per tile:
   `{slug, name, ml, desc, bg, line, cat, rooms?}`.
 - `menu.js`: the site menu ("Grham Concept – menu"), opened from the header's menu button on every page. The links, WhatsApp number and social profiles are at the top of the file.
@@ -75,5 +82,11 @@ Each tile's page background comes from its image (`tileGround` in index.html; th
 
 ## Placeholders
 
-The phone number (+91 00000 00000) and email in the call band and footer come from
-the design and are placeholders.
+Phone and WhatsApp use +91 80899 19555 and email hello@grhamtiles.com, as on the current site.
+The photos for services, projects and the contact map are still colour blocks.
+
+## Sanity on GitHub Pages
+
+data.js loads the live Sanity content in the browser, so the site's own address has to be on
+the Sanity project's CORS list (sanity.io/manage → API → CORS origins). Until
+`https://ixdvivek.github.io` is added, these pages show data.js's built-in fallback projects and posts.

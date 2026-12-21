@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grham Tiles — Project</title>
+<meta name="claude:search" content="A project page from the Grham Tiles portfolio: stacked site photos or colour blocks on the left, and on the right the location, project name, description, the tiles used with links to their 3D pages, and a button to enquire about the look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300;400;500;600&family=Vidaloka&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="concept.css">
+<script src="tiles.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="content.js"></script>
+</head>
+<body class="light">
+
+<header class="hdr">
+ <a class="brand" href="home.html" aria-label="Grham Tiles home"><img src="logo.svg" alt="Grham Tiles"></a>
+ <nav aria-label="Primary">
+  <a href="tiles.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="lbl-t">Tiles</span></a>
+  <div class="pillcell"><a class="pill" href="contact.html" style="display:flex;align-items:center">Contact</a></div>
+  <button class="menu" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16M4 12h16M4 19h16"/></svg></button>
+ </nav>
+</header>
+<script src="menu.js" defer></script>
+<style>
+.pd{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start;padding-block:clamp(40px,5vw,72px) clamp(64px,8vw,112px)}
+.pd-stack{display:grid;gap:16px}
+.pd-stack .media{width:100%}
+.pd-side{position:sticky;top:24px}
+.pd-side h1{margin:0 0 18px;font:400 clamp(32px,3vw,44px)/1.08 Vidaloka,Georgia,serif;text-transform:uppercase}
+.pd-side p{margin:0 0 28px;font-size:15px;max-width:48ch}
+.pd-side .lbl{display:block;font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#979797;margin-bottom:10px}
+.pd-side .chips{margin:0 0 32px}
+.chips a{border:1px solid rgba(28,26,23,.4);border-radius:999px;padding:5px 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:inherit}
+.chips a:hover{background:#1c1a17;color:#fff}
+.back{display:inline-block;margin-bottom:24px;font-size:14px;text-decoration:none;color:#979797}
+@media(max-width:860px){.pd{grid-template-columns:1fr}.pd-side{position:static;order:-1}}
+</style>
+<section class="box pd">
+ <div class="pd-stack" id="stack"></div>
+ <div class="pd-side">
+  <a class="back" href="portfolio.html">← All projects</a>
+  <p class="kick" id="loc"></p>
+  <h1 id="title"></h1>
+  <p id="desc"></p>
+  <span class="lbl">Tiles used</span>
+  <div class="chips" id="used"></div>
+  <a class="pill-dark" id="enq" href="contact.html">Enquire about this look</a>
+ </div>
+</section>
+
+<section class="call" id="call" aria-label="Get in touch">
+ <a href="tel:+918089919555">Call Us</a>
+ <a href="https://wa.me/918089919555">WhatsApp</a>
+</section>
+
+<footer class="ftr">
+ <div class="wrap">
+  <div class="cols">
+   <div><img src="logo-footer.svg" alt="Grham Tiles"><p>Handmade tiles from Kerala, inspired by the Athangudi craft. Bringing tradition to your doorstep.</p></div>
+   <div><h3>Explore</h3><ul><li><a href="tiles.html">Tiles</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="blog.html">Blog</a></li></ul></div>
+   <div><h3>Studio</h3><ul><li><a href="about.html">About</a></li><li><a href="about.html">The making process</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+   <div><h3>Reach us</h3><ul><li><a href="tel:+918089919555">+91 80899 19555</a></li><li><a href="mailto:hello@grhamtiles.com">hello@grhamtiles.com</a></li><li>Kerala, India</li></ul></div>
+  </div>
+  <div class="base"><span>© 2026 Grham Home Decors</span><span><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · Handmade in Kerala</span></div>
+ </div>
+</footer>
+
+<script>
+{
+GC.ready(()=>{
+ const all=window.GRHAM_PROJECTS||[],p=all.find(x=>x.slug===GC.param('project'))||all[0];if(!p)return;
+ document.title=p.project+' — Grham Tiles';
+ document.getElementById('loc').textContent=p.location;document.getElementById('title').textContent=p.project;document.getElementById('desc').textContent=p.description||'';
+ // real photos (image + gallery) when Sanity has them; otherwise colour blocks in varied shapes
+ const photos=[p.image,...(p.gallery||[])].filter(Boolean);
+ const others=['--oxide-mustard','--oxide-coffee','--oxide-periwinkle','--oxide-emerald','--oxide-thara'].filter(s=>s!==p.swatch);
+ const items=photos.length?photos.map(u=>({style:GC.media(p.swatch,u),r:'4/5',alt:p.project})):[p.swatch,...others.slice(0,3)].map((s,i)=>({style:GC.media(s),r:['3/2','4/5','1/1','16/9'][i],label:i?'':'Site photo: full view, coming soon'}));
+ document.getElementById('stack').innerHTML=items.map(it=>`<div class="media soon" role="img" aria-label="${GC.esc(it.alt||'Photo coming soon')}" style="aspect-ratio:${it.r};${GC.esc(it.style)}">${it.label?GC.esc(it.label):''}</div>`).join('');
+ document.getElementById('used').innerHTML=(p.tiles||[]).map(n=>{const t=GC.conceptTile(n);return t?`<a href="index.html#${GC.esc(t.slug)}">${GC.esc(n)} →</a>`:`<span>${GC.esc(n)}</span>`}).join('');
+ document.getElementById('enq').href='contact.html?project='+encodeURIComponent(p.project);
+});
+}
+</script>
+</body>
+</html>

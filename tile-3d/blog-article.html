@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grham Tiles — Article</title>
+<meta name="claude:search" content="A blog article from the Grham Tiles workshop: a serif title with the date, a share button, a wide image or colour block, the article text, and three more stories from the workshop below.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300;400;500;600&family=Vidaloka&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="concept.css">
+<script src="tiles.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="content.js"></script>
+</head>
+<body class="light">
+
+<header class="hdr">
+ <a class="brand" href="home.html" aria-label="Grham Tiles home"><img src="logo.svg" alt="Grham Tiles"></a>
+ <nav aria-label="Primary">
+  <a href="tiles.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="lbl-t">Tiles</span></a>
+  <div class="pillcell"><a class="pill" href="contact.html" style="display:flex;align-items:center">Contact</a></div>
+  <button class="menu" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16M4 12h16M4 19h16"/></svg></button>
+ </nav>
+</header>
+<script src="menu.js" defer></script>
+<style>
+.art{max-width:760px;margin:0 auto;padding:clamp(40px,6vw,88px) clamp(16px,5vw,24px) 0;text-align:center}
+.art .kick{justify-content:center}
+.art h1{margin:0 0 18px;font:400 clamp(32px,3.4vw,48px)/1.1 Vidaloka,Georgia,serif;text-transform:uppercase}
+.meta{font-size:13px;color:#979797;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.meta button{border:1px solid rgba(28,26,23,.4);background:none;border-radius:999px;min-height:36px;padding:0 16px;font-size:13px;color:#1c1a17}
+.art-media{max-width:1104px;margin:36px auto 0;padding:0 clamp(16px,5vw,24px)}
+.art-media .media{aspect-ratio:16/8}
+.art-body{max-width:680px;margin:0 auto;padding:40px clamp(16px,5vw,24px) 0;font-size:17px;line-height:1.75}
+.art-body h2{font-size:28px;margin:36px 0 12px}.art-body h3{font-size:21px;font-weight:500;margin:28px 0 10px}
+.art-body img{max-width:100%;border-radius:12px;display:block}
+.art-body .photo-caption{font-size:13px;color:#979797;margin-top:8px}
+.art-body .article-inline-image{margin:28px 0}
+.art-body a{color:#c1272d}
+.rel{padding-block:clamp(64px,8vw,104px)}
+</style>
+<article>
+ <header class="art">
+  <p class="kick"><img src="mark.svg" alt="">Craft notes</p>
+  <h1 id="title"></h1>
+  <div class="meta"><span>Grham Home Decors</span><span>·</span><span id="date"></span><button id="share" type="button">Share</button></div>
+ </header>
+ <div class="art-media"><div class="media" id="hero" role="img" aria-label=""></div></div>
+ <div class="art-body" id="body"></div>
+</article>
+<section class="box rel">
+ <div class="headrow"><div><p class="kick">More from the workshop</p><h2>Keep reading</h2></div><a class="more-link" href="blog.html">All posts →</a></div>
+ <div class="three" id="rel"></div>
+</section>
+
+<section class="call" id="call" aria-label="Get in touch">
+ <a href="tel:+918089919555">Call Us</a>
+ <a href="https://wa.me/918089919555">WhatsApp</a>
+</section>
+
+<footer class="ftr">
+ <div class="wrap">
+  <div class="cols">
+   <div><img src="logo-footer.svg" alt="Grham Tiles"><p>Handmade tiles from Kerala, inspired by the Athangudi craft. Bringing tradition to your doorstep.</p></div>
+   <div><h3>Explore</h3><ul><li><a href="tiles.html">Tiles</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="blog.html">Blog</a></li></ul></div>
+   <div><h3>Studio</h3><ul><li><a href="about.html">About</a></li><li><a href="about.html">The making process</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+   <div><h3>Reach us</h3><ul><li><a href="tel:+918089919555">+91 80899 19555</a></li><li><a href="mailto:hello@grhamtiles.com">hello@grhamtiles.com</a></li><li>Kerala, India</li></ul></div>
+  </div>
+  <div class="base"><span>© 2026 Grham Home Decors</span><span><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · Handmade in Kerala</span></div>
+ </div>
+</footer>
+
+<script>
+{
+GC.ready(()=>{
+ const all=window.GRHAM_POSTS||[],p=all.find(x=>x.slug===GC.param('post'))||all[0];if(!p)return;
+ document.title=p.title+' — Grham Tiles';
+ document.getElementById('title').textContent=p.title;document.getElementById('date').textContent=p.date||'';
+ const h=document.getElementById('hero');h.setAttribute('style',GC.media(p.swatch,p.image));h.setAttribute('aria-label',p.image?p.title:'Photo coming soon');
+ document.getElementById('body').innerHTML=window.grhamRenderBody?grhamRenderBody(p.body):'';
+ document.getElementById('rel').innerHTML=all.filter(x=>x!==p).slice(0,3).map(GC.postCard).join('');
+ const b=document.getElementById('share');
+ b.addEventListener('click',async()=>{
+  if(navigator.share){try{await navigator.share({title:p.title,url:location.href})}catch(e){}return}
+  try{await navigator.clipboard.writeText(location.href);b.textContent='Link copied'}catch(e){b.textContent='Copy failed'}
+  setTimeout(()=>b.textContent='Share',2000)});
+});
+}
+</script>
+</body>
+</html>

@@ -25,7 +25,7 @@
  <a class="brand" href="home.html" aria-label="Grham Tiles home"><img src="logo.svg" alt="Grham Tiles"></a>
  <nav aria-label="Primary">
   <a href="tiles.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="lbl-t">Tiles</span></a>
-  <div class="pillcell"><a class="pill" href="#call" style="display:flex;align-items:center">Contact</a></div>
+  <div class="pillcell"><a class="pill" href="contact.html" style="display:flex;align-items:center">Contact</a></div>
   <button class="menu" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16M4 12h16M4 19h16"/></svg></button>
  </nav>
 </header>
@@ -95,7 +95,7 @@
    </div>
    <div class="foot">
     <div class="mat"><span>Oxide pigment</span><i>·</i><span>Local river sand</span><i>·</i><span>Portland cement</span><i>·</i><span>Master craftsmanship</span></div>
-    <div class="act"><a class="ep" href="#call">Enquire Now <img src="i-wa-fill.svg" alt="" width="20" height="20"></a></div>
+    <div class="act"><a class="ep" id="enq" href="contact.html">Enquire Now <img src="i-wa-fill.svg" alt="" width="20" height="20"></a></div>
     <div class="ic"><button id="share" aria-label="Share this tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l5 5-5 5"/><path d="M20 10h-9a6 6 0 0 0-6 6v3"/></svg></button></div>
     <div class="ic"><button id="all" aria-label="All tiles"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></button></div>
    </div>
@@ -165,19 +165,19 @@
 </section>
 
 <section class="call" id="call" aria-label="Get in touch">
- <a href="tel:+910000000000">Call Us</a>
- <a href="https://wa.me/910000000000">WhatsApp</a>
+ <a href="tel:+918089919555">Call Us</a>
+ <a href="https://wa.me/918089919555">WhatsApp</a>
 </section>
 
 <footer class="ftr">
  <div class="wrap">
   <div class="cols">
    <div><img src="logo-footer.svg" alt="Grham Tiles"><p>Handmade tiles from Kerala, inspired by the Athangudi craft. Bringing tradition to your doorstep.</p></div>
-   <div><h3>Explore</h3><ul><li><a href="tiles.html">Tiles</a></li><li><a href="../services.html">Services</a></li><li><a href="../portfolio.html">Portfolio</a></li><li><a href="../blog.html">Blog</a></li></ul></div>
-   <div><h3>Studio</h3><ul><li><a href="about.html">About</a></li><li><a href="about.html">The making process</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
-   <div><h3>Reach us</h3><ul><li><a href="tel:+910000000000">+91 00000 00000</a></li><li><a href="mailto:hello@grhamtiles.in">hello@grhamtiles.in</a></li><li>Kerala, India</li></ul></div>
+   <div><h3>Explore</h3><ul><li><a href="tiles.html">Tiles</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="blog.html">Blog</a></li></ul></div>
+   <div><h3>Studio</h3><ul><li><a href="about.html">About</a></li><li><a href="about.html">The making process</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+   <div><h3>Reach us</h3><ul><li><a href="tel:+918089919555">+91 80899 19555</a></li><li><a href="mailto:hello@grhamtiles.com">hello@grhamtiles.com</a></li><li>Kerala, India</li></ul></div>
   </div>
-  <div class="base"><span>© 2026 Grham Home Decors</span><span>Handmade in Kerala</span></div>
+  <div class="base"><span>© 2026 Grham Home Decors</span><span><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · Handmade in Kerala</span></div>
  </div>
 </footer>
 
@@ -196,7 +196,7 @@ const desc=document.getElementById('desc');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 desc.innerHTML=steps.map(([k,p])=>`<p>${k?`<span class="k">${esc(k)}</span>`:''}${esc(p)}</p>`).join('');
 const imgSrc='tiles/'+GT.slug+'.jpg';
-document.getElementById('tname').textContent=GT.name;document.getElementById('tml').textContent=GT.ml;
+document.getElementById('tname').textContent=GT.name;document.getElementById('enq').href='contact.html?tile='+encodeURIComponent(GT.name);document.getElementById('tml').textContent=GT.ml;
 document.querySelector('#c').setAttribute('aria-label',`3D model of the ${GT.name} tile. Drag to rotate.`);
 document.getElementById('repeat').setAttribute('aria-label',`The ${GT.name} tile repeated in a grid`);
 if(GT.rooms&&GT.rooms.length){const rs=document.getElementById('rooms');rs.setAttribute('aria-label',`${GT.name} in a room`);

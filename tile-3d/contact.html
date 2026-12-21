@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grham Tiles — Contact</title>
+<meta name="claude:search" content="The contact page for Grham Tiles: an enquiry form for name, phone or email and a description of the space, beside the studio phone, email and workshop location, a WhatsApp button and a map placeholder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300;400;500;600&family=Vidaloka&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="concept.css">
+<script src="tiles.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="content.js"></script>
+</head>
+<body class="light">
+
+<header class="hdr">
+ <a class="brand" href="home.html" aria-label="Grham Tiles home"><img src="logo.svg" alt="Grham Tiles"></a>
+ <nav aria-label="Primary">
+  <a href="tiles.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="lbl-t">Tiles</span></a>
+  <div class="pillcell"><a class="pill" href="contact.html" style="display:flex;align-items:center">Contact</a></div>
+  <button class="menu" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16M4 12h16M4 19h16"/></svg></button>
+ </nav>
+</header>
+<script src="menu.js" defer></script>
+<style>
+.cgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start;padding-bottom:clamp(64px,8vw,112px)}
+.form{display:grid;gap:20px;background:#f3eee4;border-radius:16px;padding:clamp(20px,3vw,36px)}
+.form label{display:block;font-weight:500;font-size:13px;margin-bottom:8px}
+.form input,.form textarea{width:100%;font:16px/1.4 "Google Sans Flex","Google Sans",system-ui,sans-serif;color:#1c1a17;background:#fff;border:1px solid rgba(28,26,23,.2);border-radius:10px;padding:13px 14px}
+.form textarea{min-height:140px;resize:vertical}
+.form input:focus,.form textarea:focus{outline:2px solid #1c1a17;outline-offset:1px;border-color:transparent}
+.form .pill-dark{justify-self:start}
+.ctx{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 14px;font-size:14px}
+.ctx::before{content:"";width:8px;height:8px;border-radius:50%;background:#c1272d}
+.info{display:grid;gap:22px}
+.info small{display:block;font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#979797;margin-bottom:4px}
+.info a{text-decoration:none}.info a:hover{text-decoration:underline}
+.info .v{font-size:18px}
+.map{aspect-ratio:4/3;border-radius:12px;background:var(--oxide-thara);display:flex;align-items:flex-end;padding:14px 16px;color:rgba(255,255,255,.85);font-size:12px}
+@media(max-width:860px){.cgrid{grid-template-columns:1fr}}
+</style>
+<section class="box phero">
+ <p class="kick"><img src="mark.svg" alt="">Get in touch</p>
+ <h1>Tell us about your space.</h1>
+ <p class="lede">Send a room size and a tile you like — we reply within two working days.</p>
+</section>
+<section class="box cgrid">
+ <form class="form" id="form">
+  <div id="ctx" hidden><span class="ctx">Enquiring about: <strong id="ctxv"></strong></span></div>
+  <div><label for="fName">Name</label><input id="fName" name="name" autocomplete="name" required></div>
+  <div><label for="fContact">Phone or email</label><input id="fContact" name="contact" autocomplete="email" required></div>
+  <div><label for="fMessage">Your space and what you need</label><textarea id="fMessage" name="message" placeholder="Room size, quantity, city — anything helps."></textarea></div>
+  <button class="pill-dark" type="submit" id="send">Send enquiry</button>
+ </form>
+ <div class="info">
+  <div><small>Phone</small><a class="v" href="tel:+918089919555">+91 80899 19555</a></div>
+  <div><small>Email</small><a class="v" href="mailto:hello@grhamtiles.com">hello@grhamtiles.com</a></div>
+  <div><small>Workshop</small><span class="v">Grham Home Decors, Kerala, India</span></div>
+  <a class="pill-dark" href="https://wa.me/918089919555" style="justify-self:start">WhatsApp us <img src="i-wa-fill.svg" alt="" width="20" height="20"></a>
+  <div class="map">Map: workshop location, coming soon</div>
+ </div>
+</section>
+
+<section class="call" id="call" aria-label="Get in touch">
+ <a href="tel:+918089919555">Call Us</a>
+ <a href="https://wa.me/918089919555">WhatsApp</a>
+</section>
+
+<footer class="ftr">
+ <div class="wrap">
+  <div class="cols">
+   <div><img src="logo-footer.svg" alt="Grham Tiles"><p>Handmade tiles from Kerala, inspired by the Athangudi craft. Bringing tradition to your doorstep.</p></div>
+   <div><h3>Explore</h3><ul><li><a href="tiles.html">Tiles</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="blog.html">Blog</a></li></ul></div>
+   <div><h3>Studio</h3><ul><li><a href="about.html">About</a></li><li><a href="about.html">The making process</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+   <div><h3>Reach us</h3><ul><li><a href="tel:+918089919555">+91 80899 19555</a></li><li><a href="mailto:hello@grhamtiles.com">hello@grhamtiles.com</a></li><li>Kerala, India</li></ul></div>
+  </div>
+  <div class="base"><span>© 2026 Grham Home Decors</span><span><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · Handmade in Kerala</span></div>
+ </div>
+</footer>
+
+<script>
+{
+// as on the current site: the form shows what the visitor is asking about, then goes to the thank-you page (it doesn't send anything yet)
+const ctx=GC.param('tile')||GC.param('service')||GC.param('project');
+if(ctx){document.getElementById('ctx').hidden=false;document.getElementById('ctxv').textContent=ctx;if(GC.param('tile'))document.getElementById('send').textContent='Enquire about this tile'}
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();location.href='thank-you.html'+(ctx?'?about='+encodeURIComponent(ctx):'')});
+}
+</script>
+</body>
+</html>
