@@ -50,3 +50,30 @@ h2{font-weight:400;font-size:clamp(30px,3vw,40px);line-height:1.2;margin:0 0 12p
 .ftr a{text-decoration:none}.ftr a:hover{text-decoration:underline}
 .ftr .base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(243,238,228,.15);margin-top:80px;padding-top:24px;font-size:13px;opacity:.7}
 @media(max-width:760px){.ftr .cols{grid-template-columns:1fr 1fr}.ftr .cols>:first-child{grid-column:1/-1}}
+
+/* light content pages (home, about): kickers, section heads, card rows, recent floors, heritage band */
+.box{max-width:1104px;margin:0 auto;padding:0 clamp(16px,5vw,24px)}
+.kick{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#c1272d}
+.kick img{width:14px;height:14px}
+.more-link{font-size:14px;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px;white-space:nowrap}
+.headrow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:32px}
+.headrow h2{margin:0}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:31px}
+@media(max-width:860px){.three{grid-template-columns:1fr}}
+.laid{padding-block:clamp(64px,7vw,120px)}
+.laid .more-link{color:#c1272d}
+.job .sw{height:231px;border-radius:12px}
+.job h3{margin:20px 0 4px;font-weight:500;font-size:20px}
+.job small{display:block;font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#979797}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{border:1px solid rgba(28,26,23,.4);border-radius:999px;padding:5px 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+
+.heritage{background:#f3eee4;padding-block:120px 80px}
+.heritage .mk{width:20px;height:20px;display:block;margin-bottom:32px}
+.facts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(28,26,23,.16)}
+.facts3 div{padding:16px 24px 0;border-left:1px solid rgba(28,26,23,.16)}
+.facts3 div:first-child{border-left:0;padding-left:0}
+.facts3 small{display:block;font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#979797;margin-bottom:28px}
+.facts3 p{margin:0;font-weight:300;font-size:18px;line-height:1.45;max-width:22ch}
+@media(max-width:760px){.facts3{grid-template-columns:1fr}.facts3 div{border-left:0;padding:16px 0 24px;border-bottom:1px solid rgba(28,26,23,.16)}}
+

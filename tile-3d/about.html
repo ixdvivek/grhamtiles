@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grham Tiles — About us</title>
+<meta name="claude:search" content="The About page for Grham Tiles, a two-year-old handmade cement tile studio in Kerala following the 150-year Athangudi craft. It tells the studio's story, shows the workshop in photos of oxide mixing, mould packing and checking, introduces the team, lists recent floors and heritage notes, and ends with call and WhatsApp buttons and a navy footer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300;400;500;600&family=Vidaloka&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="concept.css">
+<style>body{--bg:#f3eee4;background:#fff;color:#1c1a17}</style>
+</head>
+<body>
+
+<header class="hdr">
+ <a class="brand" href="home.html" aria-label="Grham Tiles home"><img src="logo.svg" alt="Grham Tiles"></a>
+ <nav aria-label="Primary">
+  <a href="tiles.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="lbl-t">Tiles</span></a>
+  <div class="pillcell"><a class="pill" href="#call" style="display:flex;align-items:center">Contact</a></div>
+  <button class="menu" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16M4 12h16M4 19h16"/></svg></button>
+ </nav>
+</header>
+
+<style>
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(32px,6vw,64px);align-items:center;padding-block:clamp(48px,7vw,120px)}
+.story h1{margin:0 0 24px;font:400 clamp(34px,3.4vw,48px)/1.08 Vidaloka,Georgia,serif;text-transform:uppercase;max-width:13em}
+.story p{margin:0;font-size:15px;max-width:52ch}
+.story>img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block;background:#5c4033}
+@media(max-width:760px){.story{grid-template-columns:1fr}}
+</style>
+<section class="box story">
+ <div>
+  <p class="kick"><img src="mark.svg" alt="">Our story</p>
+  <h1>Two years young. One hundred and fifty years of craft.</h1>
+  <p>Grham Home Decors started in Kerala with a simple idea: bring the Athangudi floor — the hand-poured tile tradition of Chettinad, Tamil Nadu — to homes that had never seen it laid. Every tile we make still follows the same eight steps a Chettinad craftsman would recognize. We've just made it easier to bring one home.</p>
+ </div>
+ <img src="about-story.jpg" alt="A blue and gold Grham tile resting on a stack of tiles">
+</section>
+
+<style>
+.workshop{background:#f3eee4;padding-block:clamp(64px,7vw,120px)}
+.workshop .head{text-align:center;margin:0 auto 40px;max-width:640px}
+.workshop .head .kick{justify-content:center}
+.workshop .head p{margin:0;font-size:15px}
+.workshop .wide{max-width:1360px;margin:0 auto;padding:0 clamp(16px,3vw,24px)}
+figure{margin:0}
+figure img{width:100%;display:block;border-radius:12px;object-fit:cover}
+figcaption{margin-top:10px;font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#979797}
+.big img{aspect-ratio:16/9}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px}
+.steps3 img{aspect-ratio:3/4}
+@media(max-width:760px){.steps3{grid-template-columns:1fr;gap:28px}.big img{aspect-ratio:4/3}}
+</style>
+<section class="workshop">
+ <div class="head box">
+  <p class="kick">A studio visit</p>
+  <h2>The workshop</h2>
+  <p>Every tile passes through the same hands, in the same order, from a batch of raw oxide to a finished stack.</p>
+ </div>
+ <div class="wide">
+  <figure class="big"><img src="about-workshop.jpg" alt="Hands mixing red oxide powder in a bucket, beside tins of white and green pigment"><figcaption>Mixing the raw oxide by hand</figcaption></figure>
+  <div class="steps3">
+   <figure><img src="about-step1.jpg" alt="Pouring pigment into a tile mould" loading="lazy"><figcaption>Packing the mould by hand</figcaption></figure>
+   <figure><img src="about-step2.jpg" alt="A craftsman tapping a filled tile frame level" loading="lazy"><figcaption>Tapping the frame level</figcaption></figure>
+   <figure><img src="about-step3.jpg" alt="A finished tile face being checked in its frame" loading="lazy"><figcaption>Checked by eye and hand</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<style>
+.team{padding-block:clamp(64px,7vw,120px) 0}
+.team .head{text-align:center;margin-bottom:40px}
+.team .head .kick{justify-content:center}
+.people{max-width:1489px;margin:0 auto;padding:0 clamp(16px,3vw,24px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+.person{background:#efefef;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:62px;overflow:hidden}
+.person small{font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#979797}
+.person b{font-weight:500;font-size:20px;margin-top:4px}
+.person img{width:83%;aspect-ratio:308/443;object-fit:cover;object-position:top;display:block;margin-top:28px}
+.people+.note{color:#979797}
+@media(max-width:900px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.person{padding-top:28px}.person b{font-size:17px}}
+</style>
+<section class="team">
+ <div class="head box"><p class="kick">Who makes them</p><h2>The team</h2></div>
+ <div class="people" id="people"></div>
+ <p class="note">Placeholder: the same profile is repeated until the team's photos are ready.</p>
+</section>
+
+<section class="box laid">
+ <div class="headrow"><div><p class="kick">Recent work</p><h2>Floors we've laid</h2></div><a class="more-link" href="../portfolio.html">Full portfolio →</a></div>
+ <div class="three">
+  <article class="job"><div class="sw" style="background:#2e5e4e"></div><h3>Courtyard restoration</h3><small>Fort Kochi</small><div class="chips"><span>Kolam</span><span>Periwinkle Border</span></div></article>
+  <article class="job"><div class="sw" style="background:#d8a13b"></div><h3>Weekend home verandah</h3><small>Wayanad</small><div class="chips"><span>Daffodil Dot</span></div></article>
+  <article class="job"><div class="sw" style="background:#56618f"></div><h3>Heritage café floor</h3><small>Alleppey</small><div class="chips"><span>Emerald Star</span><span>Coffee Field</span></div></article>
+ </div>
+</section>
+
+<section class="heritage">
+ <div class="box">
+  <img class="mk" src="mark.svg" alt="">
+  <div class="facts3">
+   <div><small>Heritage</small><p>Inspired by 150 years of Athangudi craft</p></div>
+   <div><small>Process</small><p>Eight steps with at most precision and craft</p></div>
+   <div><small>Every tile</small><p>Environment-friendly flooring option</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="call" id="call" aria-label="Get in touch">
+ <a href="tel:+910000000000">Call Us</a>
+ <a href="https://wa.me/910000000000">WhatsApp</a>
+</section>
+
+<footer class="ftr">
+ <div class="wrap">
+  <div class="cols">
+   <div><img src="logo-footer.svg" alt="Grham Tiles"><p>Handmade tiles from Kerala, inspired by the Athangudi craft. Bringing tradition to your doorstep.</p></div>
+   <div><h3>Explore</h3><ul><li><a href="tiles.html">Tiles</a></li><li><a href="../services.html">Services</a></li><li><a href="../portfolio.html">Portfolio</a></li><li><a href="../blog.html">Blog</a></li></ul></div>
+   <div><h3>Studio</h3><ul><li><a href="about.html">About</a></li><li><a href="about.html">The making process</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
+   <div><h3>Reach us</h3><ul><li><a href="tel:+910000000000">+91 00000 00000</a></li><li><a href="mailto:hello@grhamtiles.in">hello@grhamtiles.in</a></li><li>Kerala, India</li></ul></div>
+  </div>
+  <div class="base"><span>© 2026 Grham Home Decors</span><span>Handmade in Kerala</span></div>
+ </div>
+</footer>
+
+<script>
+{
+// team: one entry per person; replace with each member's role, name and photo
+const team=Array.from({length:4},()=>({role:'Founder director',name:'Nidheesh Roy',photo:'about-team.webp'}));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('people').innerHTML=team.map(p=>`<div class="person"><small>${esc(p.role)}</small><b>${esc(p.name)}</b><img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy"></div>`).join('');
+}
+</script>
+</body>
+</html>

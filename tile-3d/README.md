@@ -4,6 +4,7 @@ Self-contained prototype pages following the "Grham Concept" frames in
 Figma. They don't use the site's shared CSS/JS yet.
 
 - `home.html`: home page ("Grham Concept – home"). The featured tiles are the first ten in `tiles.js`. Services, recent floors and the blog card use the design's text, with colour blocks where photos will go.
+- `about.html`: About page ("Grham Concept – about"): story, workshop photos, team and recent floors. The team list is the `team` array at the bottom of the page.
 - `tiles.html`: tile listing ("Grham Concept – tile list"). It shows every tile in
   `tiles.js`, with All / Flooring / Railing filters. Each card opens the tile's 3D page.
 - `index.html#<slug>`: tile detail page ("Grham Concept – tile detail") for one tile,

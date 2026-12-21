@@ -11,12 +11,6 @@
 <script src="tiles.js"></script>
 <style>
 body{--bg:#f3eee4;background:#fff;color:#1c1a17}
-.box{max-width:1104px;margin:0 auto;padding:0 clamp(16px,5vw,24px)}
-.kick{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#c1272d}
-.kick img{width:14px;height:14px}
-.more-link{font-size:14px;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px;white-space:nowrap}
-.headrow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:32px}
-.headrow h2{margin:0}
 </style>
 </head>
 <body>
@@ -91,7 +85,6 @@ body{--bg:#f3eee4;background:#fff;color:#1c1a17}
 .ways{padding-block:clamp(64px,7vw,120px) 0}
 .ways .head{text-align:center;margin-bottom:40px}
 .ways .head .kick{justify-content:center}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:31px}
 .way{border-radius:12px;overflow:hidden;background:#f3eee4;display:flex;flex-direction:column}
 .way .sw{height:217px}
 .way div{padding:24px 24px 28px;display:flex;flex-direction:column;flex:1}
@@ -99,7 +92,6 @@ body{--bg:#f3eee4;background:#fff;color:#1c1a17}
 .way p{margin:0 0 20px;font-size:14px;flex:1}
 .way a{font-size:14px;text-decoration:none}
 .way a:hover{text-decoration:underline}
-@media(max-width:860px){.three{grid-template-columns:1fr}}
 </style>
 <section class="box ways">
  <div class="head"><p class="kick">What we do</p><h2>Three ways to work with us</h2></div>
@@ -110,15 +102,6 @@ body{--bg:#f3eee4;background:#fff;color:#1c1a17}
  </div>
 </section>
 
-<style>
-.laid{padding-block:clamp(64px,7vw,120px)}
-.laid .more-link{color:#c1272d}
-.job .sw{height:231px;border-radius:12px}
-.job h3{margin:20px 0 4px;font-weight:500;font-size:20px}
-.job small{display:block;font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#979797}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chips span{border:1px solid rgba(28,26,23,.4);border-radius:999px;padding:5px 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-</style>
 <section class="box laid">
  <div class="headrow"><div><p class="kick">Recent work</p><h2>Floors we've laid</h2></div><a class="more-link" href="../portfolio.html">Full portfolio →</a></div>
  <div class="three">
@@ -128,16 +111,6 @@ body{--bg:#f3eee4;background:#fff;color:#1c1a17}
  </div>
 </section>
 
-<style>
-.heritage{background:#f3eee4;padding-block:120px 80px}
-.heritage .mk{width:20px;height:20px;display:block;margin-bottom:32px}
-.facts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(28,26,23,.16)}
-.facts3 div{padding:16px 24px 0;border-left:1px solid rgba(28,26,23,.16)}
-.facts3 div:first-child{border-left:0;padding-left:0}
-.facts3 small{display:block;font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#979797;margin-bottom:28px}
-.facts3 p{margin:0;font-weight:300;font-size:18px;line-height:1.45;max-width:22ch}
-@media(max-width:760px){.facts3{grid-template-columns:1fr}.facts3 div{border-left:0;padding:16px 0 24px;border-bottom:1px solid rgba(28,26,23,.16)}}
-</style>
 <section class="heritage">
  <div class="box">
   <img class="mk" src="mark.svg" alt="">
@@ -159,7 +132,7 @@ body{--bg:#f3eee4;background:#fff;color:#1c1a17}
   <div class="cols">
    <div><img src="logo-footer.svg" alt="Grham Tiles"><p>Handmade tiles from Kerala, inspired by the Athangudi craft. Bringing tradition to your doorstep.</p></div>
    <div><h3>Explore</h3><ul><li><a href="tiles.html">Tiles</a></li><li><a href="../services.html">Services</a></li><li><a href="../portfolio.html">Portfolio</a></li><li><a href="../blog.html">Blog</a></li></ul></div>
-   <div><h3>Studio</h3><ul><li><a href="../about.html">About</a></li><li><a href="../about.html">The making process</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
+   <div><h3>Studio</h3><ul><li><a href="about.html">About</a></li><li><a href="about.html">The making process</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
    <div><h3>Reach us</h3><ul><li><a href="tel:+910000000000">+91 00000 00000</a></li><li><a href="mailto:hello@grhamtiles.in">hello@grhamtiles.in</a></li><li>Kerala, India</li></ul></div>
   </div>
   <div class="base"><span>© 2026 Grham Home Decors</span><span>Handmade in Kerala</span></div>
