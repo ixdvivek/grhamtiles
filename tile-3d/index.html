@@ -64,8 +64,6 @@
 .lbl b{display:block;font-weight:500;font-size:15px}
 .lbl small{font-size:13px;opacity:.9}
 .load{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;z-index:1}
-.toast{position:absolute;right:16px;bottom:100px;z-index:4;background:var(--dark);border-radius:8px;padding:8px 14px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
-.toast.on{opacity:1}
 @media(max-width:900px){
  .top .ml{position:static;display:block;margin:6px 0 0 auto;text-align:right}
  .mid{flex-direction:column;align-items:stretch;justify-content:flex-end;padding:16px}
@@ -97,14 +95,13 @@
    <div class="foot">
     <div class="mat"><span>Oxide pigment</span><i>·</i><span>Local river sand</span><i>·</i><span>Portland cement</span><i>·</i><span>Master craftsmanship</span></div>
     <div class="act"><a class="ep" href="#call">Enquire Now <img src="i-wa-fill.svg" alt="" width="20" height="20"></a></div>
-    <div class="ic"><button id="share" aria-label="Copy link to this tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l5 5-5 5"/><path d="M20 10h-9a6 6 0 0 0-6 6v3"/></svg></button></div>
+    <div class="ic"><button id="share" aria-label="Share this tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l5 5-5 5"/><path d="M20 10h-9a6 6 0 0 0-6 6v3"/></svg></button></div>
     <div class="ic"><button id="all" aria-label="All tiles"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></button></div>
    </div>
    <div class="load" id="load">Loading the tile…</div>
    <canvas id="c" aria-label="3D model of the tile. Drag to rotate."></canvas>
    <div class="lbl" id="l0"><div><b>Pigment face · 5 mm</b><small>Oxide pigment, polished to a gloss</small></div></div>
    <div class="lbl" id="l1"><div><b>Cement-sand base · 14 mm</b><small>Portland cement and river sand</small></div></div>
-   <div class="toast" id="toast">Link copied</div>
   </div>
  </div>
 </section>
@@ -112,8 +109,20 @@
 <style>
 .totop{position:fixed;right:clamp(16px,calc((100vw - 1437px)/2 + 16px),60px);bottom:28px;z-index:20;width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(3,6,42,.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
 .totop.on{opacity:1;transform:none;pointer-events:auto}
+.sheet{position:fixed;inset:0;z-index:30;background:rgba(3,6,42,.6);display:grid;place-items:center;padding:16px}
+.sheet[hidden]{display:none}
+.sbox{display:grid;gap:14px;justify-items:center;max-width:min(440px,100%)}
+.sbox img{max-height:72vh;max-width:100%;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.sbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.sbtns>*{min-height:44px;padding:0 20px;border-radius:22px;border:1px solid rgba(255,255,255,.7);background:none;color:#fff;font-size:15px;display:flex;align-items:center;text-decoration:none}
 @media(max-width:1200px){.totop{right:16px;bottom:16px}.totop.cover{opacity:0;pointer-events:none}}
 </style>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Share this tile">
+ <div class="sbox">
+  <img id="sheetimg" alt="">
+  <div class="sbtns"><button id="scopy">Copy link</button><a id="sdl" download>Save image</a><button id="sclose">Close</button></div>
+ </div>
+</div>
 <button class="totop" id="totop" aria-label="Back to top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></button>
 
 <style>
@@ -200,11 +209,67 @@ const rep=document.getElementById('repeat');
 document.getElementById('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));rep.style.backgroundSize=`${200/b.dataset.n}% ${200/b.dataset.n}%`});
 
-const toast=document.getElementById('toast');
-document.getElementById('share').addEventListener('click',async()=>{
- try{await navigator.clipboard.writeText(location.href);toast.textContent='Link copied'}catch(e){toast.textContent='Copy failed'}
- toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),2200)});
+document.getElementById('share').addEventListener('click',shareTile);
 document.getElementById('all').addEventListener('click',()=>{location.href='tiles.html'});
+
+/* Share card: a 1080 x 1350 image in the style of the hero card (phone layout):
+   name in English and Malayalam, the 3D tile, specs, description and materials, plus the link.
+   On phones it goes to the share sheet with the link (WhatsApp and others); elsewhere it opens a preview to save. */
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+function wrap(g,text,maxW){const out=[];let line='';for(const w of text.split(/\s+/)){const t=line?line+' '+w:w;if(g.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t}if(line)out.push(line);return out}
+async function shareCard(){
+ await Promise.all(['400 100px Vidaloka','600 40px Arima','400 30px "Google Sans Flex","Google Sans",system-ui,sans-serif','500 30px "Google Sans Flex","Google Sans",system-ui,sans-serif'].map(f=>document.fonts.load(f,'Aവ')));
+ const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ const bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||'#889b7c';
+ g.fillStyle=bg;g.fillRect(0,0,W,H);
+ const M=48,X=M,Y=M,CW=W-2*M,CH=H-2*M,P=44;
+ g.strokeStyle='rgba(255,255,255,.4)';g.lineWidth=2;g.beginPath();g.roundRect(X,Y,CW,CH,44);g.stroke();
+ g.fillStyle='#fff';g.textBaseline='alphabetic';
+ // name
+ const name=GT.name.toUpperCase();let fs=200;g.font=`400 ${fs}px Vidaloka`;fs=Math.min(190,fs*(CW-2*P)/g.measureText(name).width);g.font=`400 ${fs}px Vidaloka`;
+ g.textAlign='center';g.fillText(name,W/2,Y+P+fs*.78);
+ g.textAlign='right';g.font='600 40px Arima';g.fillText(GT.ml,X+CW-P,Y+P+fs*.78+56);
+ const y1=Y+P+fs*.78+86;g.fillStyle='rgba(255,255,255,.4)';g.fillRect(X,y1,CW,2);
+ // tile
+ // layout from the bottom up: materials bar, description, specs; the tile gets the room that's left
+ g.font='400 30px "Google Sans Flex","Google Sans",system-ui,sans-serif';const lines=wrap(g,GT.desc,CW-2*P).slice(0,5);
+ const yb=Y+CH-180,ydesc=yb-36-(lines.length-1)*42,yspec=ydesc-112;
+ const ts=Math.min(640,yspec-30-(y1+8));
+ const still=await loadImg(window.grhamStill(900));
+ // crop the still to the tile itself, then fit it into the space between the name and the specs
+ const sc=document.createElement('canvas');sc.width=sc.height=900;const sg=sc.getContext('2d');sg.drawImage(still,0,0);const a=sg.getImageData(0,0,900,900).data;
+ let x0=900,y0=900,x1=0,y1b=0;for(let yy=0;yy<900;yy+=2)for(let xx=0;xx<900;xx+=2)if(a[(yy*900+xx)*4+3]>10){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1b)y1b=yy}
+ const bw=x1-x0,bh=y1b-y0,k=Math.min((CW-2*P)/bw,(ts-16)/bh);g.drawImage(sc,x0,y0,bw,bh,W/2-bw*k/2,y1+8+(ts-bh*k)/2,bw*k,bh*k);
+ // specs
+ let y=yspec;g.fillStyle='#fff';g.textAlign='left';let x=X+P;
+ [['Finish','GLOSSY'],['Size','200 × 200 MM'],['Thickness','18 MM']].forEach(([k,v],i)=>{if(i){g.fillStyle='rgba(255,255,255,.4)';g.fillRect(x-28,y-6,2,70);g.fillStyle='#fff'}
+  g.font='400 24px "Google Sans Flex","Google Sans",system-ui,sans-serif';g.fillText(k,x,y+18);g.font='500 32px "Google Sans Flex","Google Sans",system-ui,sans-serif';g.fillText(v,x,y+58);x+=g.measureText(v).width+58});
+ // description
+ y=ydesc;g.font='400 30px "Google Sans Flex","Google Sans",system-ui,sans-serif';for(const l of lines){g.fillText(l,X+P,y);y+=42}
+ // materials and link
+ g.fillStyle='rgba(255,255,255,.4)';g.fillRect(X,yb,CW,2);g.fillStyle='#fff';g.textAlign='center';g.font='400 26px "Google Sans Flex","Google Sans",system-ui,sans-serif';
+ g.fillText('Oxide pigment · Local river sand · Portland cement · Master craftsmanship',W/2,yb+52);
+ const logo=await loadImg('logo-footer.svg').catch(()=>null);
+ if(logo){const lh=56,lw=logo.naturalWidth/logo.naturalHeight*lh;g.drawImage(logo,X+P,Y+CH-P-lh+6,lw,lh)}
+ g.textAlign='right';g.font='400 24px "Google Sans Flex","Google Sans",system-ui,sans-serif';g.fillText(location.host+location.pathname.replace(/index\.html$/,'')+'#'+GT.slug,X+CW-P,Y+CH-P-8);
+ return new Promise(ok=>c.toBlob(ok,'image/png'));
+}
+let busy=false;
+async function shareTile(){
+ if(busy)return;busy=true;const url=location.href,text=`${GT.name} (${GT.ml}) · handmade tile by Grham Tiles\n${url}`;
+ try{
+  const blob=await shareCard(),file=new File([blob],`grham-${GT.slug}.png`,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:GT.name,text})}catch(e){} return}
+  const u=URL.createObjectURL(blob),im=document.getElementById('sheetimg'),dl=document.getElementById('sdl');
+  im.src=u;im.alt=`Share card for ${GT.name}`;dl.href=u;dl.download=file.name;document.getElementById('sheet').hidden=false;document.getElementById('sclose').focus();
+ }finally{busy=false}
+}
+const sheet=document.getElementById('sheet'),closeSheet=()=>{sheet.hidden=true;document.getElementById('share').focus()};
+document.getElementById('sclose').addEventListener('click',closeSheet);
+sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)closeSheet()});
+document.getElementById('scopy').addEventListener('click',async e=>{const b=e.currentTarget;
+ try{await navigator.clipboard.writeText(location.href);b.textContent='Link copied'}catch(_){b.textContent='Copy failed'}setTimeout(()=>b.textContent='Copy link',2000)});
 
 // back-to-top: appears once the 3D tile starts moving (scroll or drag)
 const toTop=document.getElementById('totop');let started=false;
@@ -212,7 +277,14 @@ toTop.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers
 
 // the title stays on one line and is scaled to fill the card's width
 const h1=document.querySelector('.top h1'),h1s=h1.firstElementChild;
-function fitTitle(){h1.style.fontSize='';const avail=h1.clientWidth,w=h1s.offsetWidth;if(w>avail)h1.style.fontSize=(parseFloat(getComputedStyle(h1).fontSize)*avail/w*.99)+'px'}
+function fitTitle(){
+ h1.style.fontSize='';h1s.style.letterSpacing=h1s.style.marginRight='';
+ const avail=h1.clientWidth*.99,fs=parseFloat(getComputedStyle(h1).fontSize),w=h1s.offsetWidth;
+ const cap=Math.max(54,h1.closest('.card').clientHeight*.34); // short names would otherwise get very tall
+ const size=Math.min(fs*avail/w,cap);h1.style.fontSize=size+'px';
+ const gap=avail-h1s.offsetWidth,n=h1s.textContent.length;
+ if(gap>4&&n>1){const ls=gap/n;h1s.style.letterSpacing=ls+'px';h1s.style.marginRight=-ls+'px'}
+}
 fitTitle();document.fonts&&document.fonts.ready.then(fitTitle);
 const tro=new ResizeObserver(fitTitle);tro.observe(h1.parentElement);
 
