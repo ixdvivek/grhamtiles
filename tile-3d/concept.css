@@ -31,7 +31,7 @@ h2{font-weight:400;font-size:clamp(30px,3vw,40px);line-height:1.2;margin:0 0 12p
 .card-t:hover{background:#eff2f8}
 .card-t img.t{width:100%;aspect-ratio:1;object-fit:contain;display:block;border-bottom:1px solid #e3e3e3}
 .card-t b{display:block;font-weight:500;font-size:20px;margin-top:12px;line-height:1.2}
-.card-t .m{display:block;margin-top:2px;font:400 14px/1.4 "Noto Sans Malayalam",sans-serif;color:#20304a}
+.card-t .m{display:block;margin-top:2px;font:400 14px/1.4 Arima,sans-serif;color:#20304a}
 .note{text-align:center;font-size:13px;margin:14px 0 0;opacity:.85}
 
 /* call band: page ground fading to navy */

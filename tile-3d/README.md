@@ -68,8 +68,7 @@ Each tile's page background comes from its image (`tileGround` in index.html; th
 - `logo.svg` (header) and `logo-footer.svg` (white text): from Figma
 - `i-wa-fill.svg`: WhatsApp icon
 - `roomA.jpg`, `roomB.jpg`: Vanamottu room photos
-- Malayalam names are set in Noto Sans Malayalam from Google Fonts. The design's
-  Sama Malayalam isn't available as a web font.
+- Malayalam names are set in Arima (Google Fonts).
 
 ## Placeholders
 
