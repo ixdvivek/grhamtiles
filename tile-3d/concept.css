@@ -77,3 +77,25 @@ h2{font-weight:400;font-size:clamp(30px,3vw,40px);line-height:1.2;margin:0 0 12p
 .facts3 p{margin:0;font-weight:300;font-size:18px;line-height:1.45;max-width:22ch}
 @media(max-width:760px){.facts3{grid-template-columns:1fr}.facts3 div{border-left:0;padding:16px 0 24px;border-bottom:1px solid rgba(28,26,23,.16)}}
 
+
+/* site menu (menu.js): panel on the right over a dimmed, blurred page; the header stays on top */
+.smenu{position:fixed;inset:80px 0 0;z-index:40}
+.smenu-open .hdr{z-index:41}
+.smenu[hidden]{display:none}
+.smenu-dim{position:absolute;inset:0;background:rgba(0,0,0,.4);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px)}
+.smenu-panel{position:absolute;top:21px;right:20px;width:min(540px,calc(100vw - 32px));max-height:calc(100% - 42px);overflow:auto;background:#fff;border-radius:16px;color:#000;font-family:"Google Sans Flex","Google Sans",system-ui,sans-serif}
+:where(.smenu) ul{list-style:none;margin:0;padding:0}
+.smenu-a{padding:28px 40px 40px}
+.smenu-main a{display:block;font-weight:300;font-size:36px;line-height:1.5;color:rgba(0,0,0,.5);text-decoration:none;transition:color .2s}
+.smenu-main a:hover,.smenu-main a:focus-visible{color:#000}
+.smenu-main a[aria-current=page]{font-weight:500;color:#000}
+.smenu-small{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:24px 0 32px}
+.smenu-small a{font-size:16px;text-decoration:none;color:#000}
+.smenu-small a:hover{text-decoration:underline}
+.smenu-wa{display:flex;align-items:center;justify-content:center;gap:10px;height:58px;border-radius:100px;background:#222;color:#fff;text-decoration:none;font-size:16px}
+.smenu-b{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#f5f5f5;padding:34px 30px 34px 40px}
+.smenu-b a,.smenu-b span{display:flex;align-items:center;gap:6px;font-size:16px;color:#000;text-decoration:none}
+.smenu-b svg{width:16px;height:16px}
+.smenu :focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+html.smenu-open{overflow:hidden}
+@media(max-width:640px){.smenu-panel{right:16px;top:12px}.smenu-a{padding:20px 24px 28px}.smenu-main a{font-size:28px}.smenu-b{padding:24px;gap:8px}.smenu-b a,.smenu-b span{font-size:14px}}
