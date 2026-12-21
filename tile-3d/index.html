@@ -26,7 +26,8 @@
 .pin{position:sticky;top:12px;padding-top:20px}
 .card{position:relative;border:1px solid var(--line);border-radius:24px;height:min(813px,calc(100vh - 24px));min-height:560px;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
 .top{position:relative;border-bottom:1px solid var(--line);padding:clamp(14px,2.2vw,33px) clamp(16px,2.3vw,33px) 18px;text-align:center}
-.top h1{margin:0;font:400 min(220px,13.4vw)/.9 Vidaloka,Georgia,serif;text-transform:uppercase;letter-spacing:0}
+.top h1{margin:0;font:400 min(220px,13.4vw)/.9 Vidaloka,Georgia,serif;text-transform:uppercase;letter-spacing:0;white-space:nowrap}
+.top h1 span{display:inline-block}
 .top .ml{position:absolute;right:clamp(16px,2.3vw,33px);bottom:12px;height:clamp(16px,1.6vw,23px)}
 #c{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:pan-y;cursor:grab}
 #c:active{cursor:grabbing}
@@ -40,10 +41,6 @@
 .desc p{margin:0;position:absolute;right:0;bottom:0;width:100%;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
 .desc p.on{opacity:1;transform:none}
 .desc .k{display:block;font-size:12px;opacity:.85;margin-bottom:4px}
-.prog{position:absolute;top:18px;left:33px;z-index:3;display:flex;gap:6px;align-items:center;font-size:12px}
-.prog i{width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.35);transition:background .3s}
-.prog i.on{background:#fff}
-.prog span{margin-left:8px;opacity:.9}
 .foot{position:relative;z-index:3;display:grid;grid-template-columns:1fr auto auto auto;border-top:1px solid var(--line)}
 .foot>div{display:flex;align-items:center;justify-content:center;padding:16px}
 .foot .mat{text-align:center;flex-wrap:wrap}
@@ -61,12 +58,10 @@
 .toast{position:absolute;right:16px;bottom:100px;z-index:4;background:var(--dark);border-radius:8px;padding:8px 14px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.on{opacity:1}
 @media(max-width:900px){
- .top h1{font-size:12.2vw}
  .top .ml{position:static;display:block;margin:6px 0 0 auto}
  .mid{flex-direction:column;align-items:stretch;justify-content:flex-end;padding:16px}
  .facts div{padding:0 14px}.facts b{font-size:14px}
  .desc{text-align:left;width:auto;min-height:96px}
- .prog{left:16px}
  .foot{grid-template-columns:1fr auto auto}
  .foot .mat{grid-column:1/-1;border-bottom:1px solid var(--line);font-size:13px}
  .foot .mat i{margin:0 6px}
@@ -79,11 +74,10 @@
  <div class="wrap pin">
   <div class="card">
    <div class="top">
-    <h1>Vanamottu</h1>
+    <h1><span>Vanamottu</span></h1>
     <img class="ml" src="ml-hero.svg" alt="വാനമൊട്ട്" lang="ml">
    </div>
    <div class="mid">
-    <div class="prog" id="prog"></div>
     <div class="facts">
      <div><small>Finish</small><b>Glossy</b></div>
      <div><small>Size</small><b>200 × 200 mm</b></div>
@@ -105,6 +99,13 @@
   </div>
  </div>
 </section>
+
+<style>
+.totop{position:fixed;right:clamp(16px,calc((100vw - 1437px)/2 + 16px),60px);bottom:28px;z-index:20;width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(3,6,42,.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+@media(max-width:1200px){.totop{right:16px;bottom:16px}.totop.cover{opacity:0;pointer-events:none}}
+</style>
+<button class="totop" id="totop" aria-label="Back to top"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></button>
 
 <style>
 .floor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,680px);gap:clamp(32px,5vw,64px);align-items:center;padding-block:clamp(64px,9vw,80px)}
@@ -175,10 +176,9 @@ const steps=[
  ['Your turn','Drag the tile to look at it from any side.']];
 // pose: rx, ry, explode, distance factor
 const poses=[[32,-30,0,1],[20,-38,0,.82],[24,-36,1,1.05],[-58,24,0,1.02],[32,-30,0,1]];
-const desc=document.getElementById('desc'),prog=document.getElementById('prog');
+const desc=document.getElementById('desc');
 desc.innerHTML=steps.map(([k,p])=>`<p>${k?`<span class="k">${k}</span>`:''}${p}</p>`).join('');
-prog.innerHTML=steps.map(()=>'<i></i>').join('')+'<span id="ph">Scroll to turn · drag to spin</span>';
-const ps=[...desc.children],pd=[...prog.querySelectorAll('i')],ph=document.getElementById('ph');
+const ps=[...desc.children];
 
 document.getElementById('more').innerHTML=Array.from({length:5},()=>`<a class="card-t" href="index.html"><img class="t" src="tile-thumb.png" alt="Vanamottu tile"><b>Vanamottu</b><img class="m" src="ml-small.svg" alt="വാനമൊട്ട്" lang="ml"></a>`).join('');
 
@@ -191,6 +191,16 @@ document.getElementById('share').addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(location.href);toast.textContent='Link copied'}catch(e){toast.textContent='Copy failed'}
  toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),2200)});
 document.getElementById('all').addEventListener('click',()=>{location.href='tiles.html'});
+
+// back-to-top: appears once the 3D tile starts moving (scroll or drag)
+const toTop=document.getElementById('totop');let started=false;
+toTop.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+
+// the title stays on one line and is scaled to fill the card's width
+const h1=document.querySelector('.top h1'),h1s=h1.firstElementChild;
+function fitTitle(){h1.style.fontSize='';const avail=h1.clientWidth,w=h1s.offsetWidth;if(w>avail)h1.style.fontSize=(parseFloat(getComputedStyle(h1).fontSize)*avail/w*.99)+'px'}
+fitTitle();document.fonts&&document.fonts.ready.then(fitTitle);
+const tro=new ResizeObserver(fitTitle);tro.observe(h1.parentElement);
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canvas=document.getElementById('c'),card=canvas.parentElement;
@@ -244,7 +254,7 @@ function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setS
 const ro=new ResizeObserver(()=>layers.length&&resize());ro.observe(canvas);
 
 let dragX=0,dragY=0,vx=0,down=null;
-canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointerdown',e=>{started=true;down=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down[0],dy=e.clientY-down[1];down=[e.clientX,e.clientY];vx=dx*.4;dragX+=dx*.4;dragY=Math.max(-80,Math.min(80,dragY+dy*.3))});
 const up=()=>down=null;canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
 
@@ -259,8 +269,10 @@ function loop(now){
  const seg=p*(poses.length-1),i=Math.min(poses.length-2,Math.floor(seg)),t=ease(seg-i);
  const target=poses[i].map((a,k)=>lerp(a,poses[i+1][k],t));
  cur=cur?cur.map((a,k)=>lerp(a,target[k],1-Math.pow(.0015,dt))):target;
- const n=Math.round(seg);if(n!==active){active=n;ps.forEach((s,k)=>s.classList.toggle('on',k===n));pd.forEach((d,k)=>d.classList.toggle('on',k<=n))}
- ph.style.opacity=p>.02?0:1;
+ const n=Math.round(seg);if(n!==active){active=n;ps.forEach((s,k)=>s.classList.toggle('on',k===n))}
+ toTop.classList.toggle('on',started||p>.02);if(p>.02)started=true;
+ // on narrow screens the button would sit on the card's own buttons, so it waits until the card scrolls away
+ toTop.classList.toggle('cover',innerWidth<=1200&&r.bottom>innerHeight*.6);
  if(!down){dragX+=vx;vx*=.92;if(active<4){dragX*=.94;dragY*=.94}}
  const sway=reduce?0:Math.sin(now/1600)*4;
  const [rx,ry,ex,df]=cur;
