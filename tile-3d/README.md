@@ -3,31 +3,49 @@
 Two self-contained prototype pages following the "Grham Concept" frames in
 Figma. They don't use the site's shared CSS/JS yet.
 
-- `index.html`: tile detail page ("Grham Concept – tile detail"). The tile is
-  a live 3D model (three.js from jsDelivr).
-- `tiles.html`: tile listing ("Grham Concept – tile list"). It has a grid of tile cards and
-  All / Flooring / Railing filters.
+- `tiles.html`: tile listing ("Grham Concept – tile list"). It shows every tile in
+  `tiles.js`, with All / Flooring / Railing filters. Each card opens the tile's 3D page.
+- `index.html#<slug>`: tile detail page ("Grham Concept – tile detail") for one tile,
+  for example `index.html#verbana`. Without a slug it shows Vanamottu. The tile is a
+  live 3D model (three.js from jsDelivr).
+- `tiles.js`: the catalogue. There's one entry per tile:
+  `{slug, name, ml, desc, bg, line, cat, rooms?}`.
 - `concept.css`: what both pages share: header, pattern cards, the Call Us /
-  WhatsApp band and the footer. Each page sets its ground colour with `--bg` on
-  `<body>` (detail `#84a76f`, listing `#9b8b85`). The call band fades from that
-  colour to navy.
+  WhatsApp band and the footer. The listing sets `--bg` on `<body>` (`#9b8b85`).
+  The detail page sets it from the tile. The call band fades from `--bg` to navy.
 
 Serve the folder over HTTP, not `file://`, because the detail page reads the tile
-image's pixels to colour the edges.
+image's pixels.
+
+## Adding or changing a tile
+
+1. Put a square image of the tile's face in `tiles/<slug>.jpg` (800 × 800 works well).
+2. Add an entry to `tiles.js`. `bg` and `line` can be left out: the page then
+   works them out from the image when it loads (see below). You can also write them in
+   by hand to fix a colour.
+3. Make its card image `thumbs/<slug>.webp`. Open `index.html#<slug>` and run
+   `grhamStill(480)` in the browser console. It returns a PNG of the tile at the hero
+   angle. Crop it to the tile, save it at 400 × 400 as WebP, and give it a transparent
+   background.
+
+`cat` is `"flooring"` for every tile for now. The Railing tab shows "No railing tiles
+yet" until some are marked `"railing"`. `rooms` lists room photos for the strip under
+the floor preview. Only Vanamottu has them so far, and the strip is hidden for tiles
+without any.
 
 ## How the 3D tile is built (index.html)
 
-- `tile.jpg` is the top design, a flat square image of the face.
-- The model is two stacked boxes: a 5 mm pigment face (glossy, with edges
-  coloured from the border pixels of `tile.jpg`) on a 14 mm cement-sand base.
-  The model is 200 × 200 mm. Constants `PIG`, `BASE` and `S` set these values.
+- The model is two stacked boxes: a 5 mm pigment face on a 14 mm cement-sand base,
+  200 × 200 mm. The face is glossy, and its edges are coloured from the image's border pixels.
+  Constants `PIG`, `BASE` and `S` set these values.
 - The hero card stays pinned while the tile goes through five poses (`poses`):
   hero angle → thickness → layers split → back → free spin (drag). The card's
-  description swaps for each stage (`steps`).
+  description swaps for each stage (`steps`). The first one is the tile's own `desc`.
 
-## Page background rule (index.html)
+## Page background rule
 
-The detail page's background is worked out from the tile image (`tileGround` in the script):
+Each tile's page background comes from its image (`tileGround` in index.html; the
+`bg` values in tiles.js were made with the same rule):
 
 1. Find the tile's main colour: the most common hue among its coloured pixels.
    Near-greys, near-blacks and near-whites are ignored.
@@ -36,24 +54,17 @@ The detail page's background is worked out from the tile image (`tileGround` in 
 3. Make it as light as possible while white text keeps at least **3:1** contrast.
 4. If that ends up close to the tile's main colour in lightness, the chroma drops further,
    to a nearly neutral tint, so the tile doesn't blend into the background.
-
-For Vanamottu this gives `#889b7c`. To set a colour by hand, add `data-bg="#rrggbb"`
-to `<body>`. The CSS default on `<body>` is only shown for the moment before the image loads.
-
-## Listing data (tiles.html)
-
-The `tiles` array at the bottom of the page holds one entry per tile:
-`{name, ml, mlText, img, href, cat}`. All 15 entries are Vanamottu for now.
-Replace them as tiles are added.
+5. Black, white and grey tiles (Origami, French Classic, Chess) have no main hue. They
+   get a soft warm grey, `#9a948d`.
 
 ## Assets
 
+- `tiles/`: tile face images. `thumbs/`: 3D stills for the cards.
 - `logo.svg` (header) and `logo-footer.svg` (white text): from Figma
-- `ml-hero.svg`, `ml-small.svg`: the Malayalam name as outlines. Sama Malayalam
-  isn't available as a web font.
 - `i-wa-fill.svg`: WhatsApp icon
-- `roomA.jpg`, `roomB.jpg`: room photos for the gallery strip
-- `tile-thumb.png`: a still of the 3D tile, used on the pattern cards
+- `roomA.jpg`, `roomB.jpg`: Vanamottu room photos
+- Malayalam names are set in Noto Sans Malayalam from Google Fonts. The design's
+  Sama Malayalam isn't available as a web font.
 
 ## Placeholders
 
