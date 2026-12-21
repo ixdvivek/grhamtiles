@@ -20,6 +20,7 @@ Figma. They don't use the site's shared CSS/JS yet.
 - `tiles.js`: the catalogue. There's one entry per tile:
   `{slug, name, ml, desc, bg, line, cat, rooms?}`.
 - `menu.js`: the site menu ("Grham Concept – menu"), opened from the header's menu button on every page. The links, WhatsApp number and social profiles are at the top of the file.
+- `motion.js` + `motion.css`: the motion layer on every page, using GSAP 3.13 with ScrollTrigger and SplitText from jsDelivr. It covers the page curtain between pages, titles rising word by word, sections, cards and photos easing in on scroll, button hovers, and the magnetic Call Us / WhatsApp buttons. It switches off under "reduce motion", and the pages work as normal if GSAP doesn't load.
 - `concept.css`: what both pages share: header, pattern cards, the Call Us /
   WhatsApp band and the footer. The listing sets `--bg` on `<body>` (`#9b8b85`).
   The detail page sets it from the tile. The call band fades from `--bg` to navy.

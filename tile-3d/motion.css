@@ -1,0 +1,63 @@
+/* Motion layer for the concept pages: page curtain, hover states and the starting
+   states that motion.js animates from. Everything here switches off under
+   prefers-reduced-motion. */
+
+/* ---------- page curtain ----------
+   Navy panel with the mark. On arrival it's drawn by html.gt-enter before any script
+   runs (so there's no flash), then motion.js lifts it away. */
+.gt-curtain,html.gt-enter::after{position:fixed;inset:0;z-index:100;background:#03062a url(mark.svg) center/44px no-repeat;pointer-events:none}
+html.gt-enter::after{content:""}
+.gt-curtain{visibility:hidden} /* motion.js positions it with GSAP and shows it */
+
+/* ---------- hovers (pointer devices only) ---------- */
+@media (hover:hover){
+ /* dark and light pills: a fill rises from the bottom, the content lifts a touch */
+ .pill-dark,.btn,.hdr .pill,.foot .act .ep,.smenu-wa{position:relative;overflow:hidden;isolation:isolate;transition:color .35s,transform .35s cubic-bezier(.2,.8,.2,1)}
+ .pill-dark::before,.btn::before,.hdr .pill::before,.foot .act .ep::before,.smenu-wa::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;transform:translateY(101%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+ .pill-dark::before,.hdr .pill::before,.foot .act .ep::before,.smenu-wa::before{background:#c1272d}
+ .btn::before{background:#03062a}
+ .pill-dark:hover::before,.btn:hover::before,.hdr .pill:hover::before,.foot .act .ep:hover::before,.smenu-wa:hover::before{transform:none}
+ .btn:hover{color:#fff}
+ .pill-dark:hover,.btn:hover,.foot .act .ep:hover{transform:translateY(-2px)}
+ .pill-dark:hover{background:#222}
+
+ /* text links with an arrow: the underline wipes out to the right and redraws from the left, the arrow nudges */
+ .more-link,.way a,.chips a{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;border-bottom:0!important;transition:background-size .45s cubic-bezier(.7,0,.2,1)}
+ .way a{background-size:0 1px;padding-bottom:3px}
+ .chips a{background:none}
+ .more-link:hover{animation:gt-underline .7s cubic-bezier(.7,0,.2,1)}
+ .way a:hover{background-size:100% 1px}
+ @keyframes gt-underline{0%{background-size:100% 1px;background-position:100% 100%}45%{background-size:0 1px;background-position:100% 100%}46%{background-position:0 100%}100%{background-size:100% 1px;background-position:0 100%}}
+
+ /* circle icon buttons fill white and their icon turns navy */
+ .foot .ic button,.totop{transition:background .3s,color .3s,border-color .3s,transform .3s}
+ .foot .ic button:hover,.totop:hover{background:#fff;color:#03062a;border-color:#fff}
+ .foot .ic button:hover svg{transform:rotate(-8deg) scale(1.08)}
+ .totop:hover svg{transform:translateY(-3px)}
+ .foot .ic svg,.totop svg{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+
+ /* header cells */
+ .hdr nav>a:not(.pill),.hdr .menu{transition:background .25s}
+ .hdr nav>a:not(.pill):hover,.hdr .menu:hover{background:#f3eee4}
+
+ /* call band: a white disc grows from where the cursor enters (motion.js sets --x/--y) */
+ .call a{position:relative;overflow:hidden;isolation:isolate;transition:color .4s,border-color .4s}
+ .call a::before{content:"";position:absolute;left:var(--x,50%);top:var(--y,50%);width:240%;aspect-ratio:1;border-radius:50%;background:#fff;z-index:-1;transform:translate(-50%,-50%) scale(0);transition:transform .55s cubic-bezier(.7,0,.2,1)}
+ .call a:hover{color:#03062a}
+ .call a:hover::before{transform:translate(-50%,-50%) scale(1)}
+
+ /* cards */
+ .card-t img.t{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+ .card-t:hover img.t{transform:translateY(-6px) rotate(-2deg) scale(1.04)}
+ .way,.job .sw,.post-c .media,a.job,a.post-c{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+ .way:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(28,26,23,.12)}
+ a.job:hover .sw,a.post-c:hover .media{transform:translateY(-6px);box-shadow:0 18px 40px rgba(28,26,23,.16)}
+ .post:hover{transform:translateY(-4px)}
+ .post{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+ .seg button,.tabs button{transition:background .3s,color .3s}
+ .seg button:hover,.tabs button:hover{background:rgba(255,255,255,.4)}
+}
+
+@media (prefers-reduced-motion:reduce){
+ html.gt-enter::after,.gt-curtain{display:none}
+}

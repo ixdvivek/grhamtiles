@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300;400;500;600&family=DM+Sans:wght@400;500&family=Arima:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="concept.css">
+<link rel="stylesheet" href="motion.css">
+<script>try{if(sessionStorage.getItem('gt-curtain')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('gt-enter');setTimeout(()=>document.documentElement.classList.remove('gt-enter'),2500)}}catch(e){}</script>
 <script src="tiles.js"></script>
 <style>body{--bg:#9b8b85;--bg-line:#cdc2bd}</style>
 </head>
@@ -83,5 +85,9 @@ const n=tiles.length;document.getElementById('count').textContent=n<=20?words[n]
 show('all');
 }
 </script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>

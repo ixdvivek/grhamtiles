@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300;400;500;600&family=Vidaloka&family=DM+Sans:wght@400;500&family=Arima:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="concept.css">
+<link rel="stylesheet" href="motion.css">
+<script>try{if(sessionStorage.getItem('gt-curtain')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('gt-enter');setTimeout(()=>document.documentElement.classList.remove('gt-enter'),2500)}}catch(e){}</script>
 <script src="tiles.js"></script>
 <script src="../assets/js/data.js"></script>
 <script src="content.js"></script>
@@ -150,5 +152,9 @@ GC.ready(()=>{const p=(window.GRHAM_POSTS||[])[0];if(!p)return;const a=document.
 document.getElementById('feat').innerHTML=(window.GRHAM_CONCEPT_TILES||[]).slice(0,10).map(t=>`<a class="card-t" href="index.html#${esc(t.slug)}"><img class="t" src="thumbs/${esc(t.slug)}.webp" alt="${esc(t.name)} tile" loading="lazy"><b>${esc(t.name)}</b><span class="m" lang="ml">${esc(t.ml)}</span></a>`).join('');
 }
 </script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>
