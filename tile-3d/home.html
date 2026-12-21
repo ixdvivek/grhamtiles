@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grham Tiles — Handmade tiles from Kerala</title>
+<meta name="claude:search" content="The home page for Grham Tiles, a handmade cement tile studio in Kerala inspired by Athangudi craft. A full-width photo of a glossy red tiled floor with the line Bringing tradition to your doorstep, then the craft story, a navy grid of featured tiles with 3D renders, three services, recent floors, heritage notes, call and WhatsApp buttons and a navy footer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300;400;500;600&family=Vidaloka&family=DM+Sans:wght@400;500&family=Arima:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="concept.css">
+<script src="tiles.js"></script>
+<style>
+body{--bg:#f3eee4;background:#fff;color:#1c1a17}
+.box{max-width:1104px;margin:0 auto;padding:0 clamp(16px,5vw,24px)}
+.kick{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#c1272d}
+.kick img{width:14px;height:14px}
+.more-link{font-size:14px;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px;white-space:nowrap}
+.headrow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:32px}
+.headrow h2{margin:0}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+ <a class="brand" href="home.html" aria-label="Grham Tiles home"><img src="logo.svg" alt="Grham Tiles"></a>
+ <nav aria-label="Primary">
+  <a href="tiles.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="lbl-t">Tiles</span></a>
+  <div class="pillcell"><a class="pill" href="#call" style="display:flex;align-items:center">Contact</a></div>
+  <button class="menu" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16M4 12h16M4 19h16"/></svg></button>
+ </nav>
+</header>
+
+<style>
+.hero{position:relative;height:min(860px,calc(100vh - 80px));min-height:560px;background:#9e3039 url(home-hero.jpg) center/cover;color:#fff;display:flex;align-items:flex-end}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(3,6,42,.86),rgba(3,6,42,.45) 42%,rgba(3,6,42,0) 74%)}
+.hero .in{position:relative;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding:0 clamp(16px,7.6vw,124px) 124px}
+.hero h1{margin:0 0 24px;font:400 clamp(34px,3.4vw,48px)/1.08 Vidaloka,Georgia,serif;text-transform:uppercase;max-width:600px}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 32px;border-radius:100px;background:#fff;color:var(--navy);font-size:14px;text-decoration:none}
+.post{flex:none;width:256px;background:#fff;border-radius:16px;padding:8px;color:#1c1a17;text-decoration:none;margin-bottom:-48px}
+.post .ph{height:168px;border-radius:12px;background:#56618f}
+.post small{display:block;margin:12px 12px 4px;font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#979797}
+.post b{display:block;margin:0 12px 12px;font-weight:500;font-size:16px;line-height:1.25}
+@media(max-width:760px){.hero .in{flex-direction:column;align-items:flex-start;padding-bottom:40px}.post{margin:0;width:100%;display:grid;grid-template-columns:96px 1fr;align-items:center}.post .ph{height:72px;grid-row:span 2}.post small{margin:0 12px 2px}.post b{margin:0 12px;font-size:15px}}
+</style>
+<section class="hero">
+ <div class="in">
+  <div>
+   <h1>Bringing tradition to your doorstep.</h1>
+   <a class="btn" href="tiles.html">Explore the Collection</a>
+  </div>
+  <a class="post" href="../blog.html">
+   <div class="ph" aria-hidden="true"></div>
+   <small>Dec 26, 2026</small>
+   <b>Flooring materials and their impact on our body</b>
+  </a>
+ </div>
+</section>
+
+<style>
+.craft{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(32px,6vw,80px);align-items:center;padding-block:clamp(64px,7vw,120px)}
+.craft p{font-size:15px;max-width:47ch;margin:0}
+.craft img.ph{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block;background:#5c4033}
+@media(max-width:760px){.craft{grid-template-columns:1fr}}
+</style>
+<section class="box craft">
+ <div>
+  <p class="kick"><img src="mark.svg" alt="">Inspired by a 150-year craft</p>
+  <h2>The Craft</h2>
+  <p>Every tile is hand-poured in Kerala, inspired by the 150-year Athangudi tradition - oxide pigment, local sand, and portland cement, cast one at a time on sheets of glass. No two are identical, and the shine only deepens with use.</p>
+ </div>
+ <img class="ph" src="home-craft.jpg" alt="A craftsman pressing pigment into a tile mould">
+</section>
+
+<style>
+.feat{background:var(--navy);color:#fff;padding-block:clamp(64px,7vw,120px)}
+.feat .grid5{--bg-line:#3d4270;grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1100px){.feat .grid5{grid-template-columns:repeat(3,minmax(0,1fr))}.feat .grid5 a:nth-child(n+10){display:none}}
+@media(max-width:640px){.feat .grid5{grid-template-columns:repeat(2,minmax(0,1fr))}.feat .grid5 a:nth-child(n+10){display:block}.feat .card-t{padding:20px}.feat .card-t b{font-size:17px}}
+</style>
+<section class="feat">
+ <div class="wrap">
+  <div class="headrow">
+   <div><p class="kick">From the workshop</p><h2>Featured tiles</h2></div>
+   <a class="more-link" href="tiles.html">All tiles →</a>
+  </div>
+  <div class="cards grid5" id="feat"></div>
+ </div>
+</section>
+
+<style>
+.ways{padding-block:clamp(64px,7vw,120px) 0}
+.ways .head{text-align:center;margin-bottom:40px}
+.ways .head .kick{justify-content:center}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:31px}
+.way{border-radius:12px;overflow:hidden;background:#f3eee4;display:flex;flex-direction:column}
+.way .sw{height:217px}
+.way div{padding:24px 24px 28px;display:flex;flex-direction:column;flex:1}
+.way h3{margin:0 0 10px;font-weight:500;font-size:20px;color:#1c1a17}
+.way p{margin:0 0 20px;font-size:14px;flex:1}
+.way a{font-size:14px;text-decoration:none}
+.way a:hover{text-decoration:underline}
+@media(max-width:860px){.three{grid-template-columns:1fr}}
+</style>
+<section class="box ways">
+ <div class="head"><p class="kick">What we do</p><h2>Three ways to work with us</h2></div>
+ <div class="three">
+  <article class="way"><div class="sw" style="background:#2a6b63"></div><div><h3>Export</h3><p>Packed and shipped worldwide. We handle crating, documentation, and door delivery for international orders.</p><a href="#call">Ask about export →</a></div></article>
+  <article class="way"><div class="sw" style="background:#d8a13b"></div><div><h3>Paving</h3><p>Our own layers travel to your site. Traditional lime-bed laying for courtyards, verandahs, and full homes.</p><a href="#call">Ask about paving →</a></div></article>
+  <article class="way"><div class="sw" style="background:#5c4033"></div><div><h3>Oxide flooring</h3><p>Seamless pigmented floors — the same oxides, poured wall to wall by the hands that make our tiles.</p><a href="#call">Ask about oxide floors →</a></div></article>
+ </div>
+</section>
+
+<style>
+.laid{padding-block:clamp(64px,7vw,120px)}
+.laid .more-link{color:#c1272d}
+.job .sw{height:231px;border-radius:12px}
+.job h3{margin:20px 0 4px;font-weight:500;font-size:20px}
+.job small{display:block;font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#979797}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{border:1px solid rgba(28,26,23,.4);border-radius:999px;padding:5px 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+</style>
+<section class="box laid">
+ <div class="headrow"><div><p class="kick">Recent work</p><h2>Floors we've laid</h2></div><a class="more-link" href="../portfolio.html">Full portfolio →</a></div>
+ <div class="three">
+  <article class="job"><div class="sw" style="background:#2e5e4e"></div><h3>Courtyard restoration</h3><small>Fort Kochi</small><div class="chips"><span>Kolam</span><span>Periwinkle Border</span></div></article>
+  <article class="job"><div class="sw" style="background:#d8a13b"></div><h3>Weekend home verandah</h3><small>Wayanad</small><div class="chips"><span>Daffodil Dot</span></div></article>
+  <article class="job"><div class="sw" style="background:#56618f"></div><h3>Heritage café floor</h3><small>Alleppey</small><div class="chips"><span>Emerald Star</span><span>Coffee Field</span></div></article>
+ </div>
+</section>
+
+<style>
+.heritage{background:#f3eee4;padding-block:120px 80px}
+.heritage .mk{width:20px;height:20px;display:block;margin-bottom:32px}
+.facts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(28,26,23,.16)}
+.facts3 div{padding:16px 24px 0;border-left:1px solid rgba(28,26,23,.16)}
+.facts3 div:first-child{border-left:0;padding-left:0}
+.facts3 small{display:block;font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#979797;margin-bottom:28px}
+.facts3 p{margin:0;font-weight:300;font-size:18px;line-height:1.45;max-width:22ch}
+@media(max-width:760px){.facts3{grid-template-columns:1fr}.facts3 div{border-left:0;padding:16px 0 24px;border-bottom:1px solid rgba(28,26,23,.16)}}
+</style>
+<section class="heritage">
+ <div class="box">
+  <img class="mk" src="mark.svg" alt="">
+  <div class="facts3">
+   <div><small>Heritage</small><p>Inspired by 150 years of Athangudi craft</p></div>
+   <div><small>Process</small><p>Eight steps with at most precision and craft</p></div>
+   <div><small>Every tile</small><p>Environment-friendly flooring option</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="call" id="call" aria-label="Get in touch">
+ <a href="tel:+910000000000">Call Us</a>
+ <a href="https://wa.me/910000000000">WhatsApp</a>
+</section>
+
+<footer class="ftr">
+ <div class="wrap">
+  <div class="cols">
+   <div><img src="logo-footer.svg" alt="Grham Tiles"><p>Handmade tiles from Kerala, inspired by the Athangudi craft. Bringing tradition to your doorstep.</p></div>
+   <div><h3>Explore</h3><ul><li><a href="tiles.html">Tiles</a></li><li><a href="../services.html">Services</a></li><li><a href="../portfolio.html">Portfolio</a></li><li><a href="../blog.html">Blog</a></li></ul></div>
+   <div><h3>Studio</h3><ul><li><a href="../about.html">About</a></li><li><a href="../about.html">The making process</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
+   <div><h3>Reach us</h3><ul><li><a href="tel:+910000000000">+91 00000 00000</a></li><li><a href="mailto:hello@grhamtiles.in">hello@grhamtiles.in</a></li><li>Kerala, India</li></ul></div>
+  </div>
+  <div class="base"><span>© 2026 Grham Home Decors</span><span>Handmade in Kerala</span></div>
+ </div>
+</footer>
+
+<script>
+{
+// featured tiles: the first ten in tiles.js
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('feat').innerHTML=(window.GRHAM_CONCEPT_TILES||[]).slice(0,10).map(t=>`<a class="card-t" href="index.html#${esc(t.slug)}"><img class="t" src="thumbs/${esc(t.slug)}.webp" alt="${esc(t.name)} tile" loading="lazy"><b>${esc(t.name)}</b><span class="m" lang="ml">${esc(t.ml)}</span></a>`).join('');
+}
+</script>
+</body>
+</html>
