@@ -25,6 +25,21 @@ image's pixels to colour the edges.
   hero angle → thickness → layers split → back → free spin (drag). The card's
   description swaps for each stage (`steps`).
 
+## Page background rule (index.html)
+
+The detail page's background is worked out from the tile image (`tileGround` in the script):
+
+1. Find the tile's main colour: the most common hue among its coloured pixels.
+   Near-greys, near-blacks and near-whites are ignored.
+2. Keep that hue and give it a soft, pastel chroma (OKLCH C ≤ 0.085). The chroma is
+   never more than 60% of the tile's own, so the background stays quieter than the tile.
+3. Make it as light as possible while white text keeps at least **3:1** contrast.
+4. If that ends up close to the tile's main colour in lightness, the chroma drops further,
+   to a nearly neutral tint, so the tile doesn't blend into the background.
+
+For Vanamottu this gives `#889b7c`. To set a colour by hand, add `data-bg="#rrggbb"`
+to `<body>`. The CSS default on `<body>` is only shown for the moment before the image loads.
+
 ## Listing data (tiles.html)
 
 The `tiles` array at the bottom of the page holds one entry per tile:
