@@ -237,7 +237,7 @@ async function shareCard(){
  const ts=Math.min(640,yspec-30-(y1+8));
  const still=await loadImg(window.grhamStill(900));
  // crop the still to the tile itself, then fit it into the space between the name and the specs
- const sc=document.createElement('canvas');sc.width=sc.height=900;const sg=sc.getContext('2d');sg.drawImage(still,0,0);const a=sg.getImageData(0,0,900,900).data;
+ const sc=document.createElement('canvas');sc.width=sc.height=900;const sg=sc.getContext('2d');sg.drawImage(still,0,0,900,900);const a=sg.getImageData(0,0,900,900).data;
  let x0=900,y0=900,x1=0,y1b=0;for(let yy=0;yy<900;yy+=2)for(let xx=0;xx<900;xx+=2)if(a[(yy*900+xx)*4+3]>10){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1b)y1b=yy}
  const bw=x1-x0,bh=y1b-y0,k=Math.min((CW-2*P)/bw,(ts-16)/bh);g.drawImage(sc,x0,y0,bw,bh,W/2-bw*k/2,y1+8+(ts-bh*k)/2,bw*k,bh*k);
  // specs
@@ -382,9 +382,9 @@ function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setS
  if(w>=900){fitW=.57*w;fitY=h/2}else{const cr=canvas.getBoundingClientRect(),a=topEl.getBoundingClientRect().bottom-cr.top,b=factsEl.getBoundingClientRect().top-cr.top;fitW=Math.min(.8*w,1.25*(b-a));fitY=(a+b)/2+6}}
 const ro=new ResizeObserver(()=>layers.length&&resize());ro.observe(canvas);
 // still of the tile at the hero angle, used to make the card images in thumbs/
-window.grhamStill=(n=480)=>{renderer.setSize(n,n,false);cam.aspect=1;cam.updateProjectionMatrix();
+window.grhamStill=(n=480)=>{const pr=renderer.getPixelRatio();renderer.setPixelRatio(1);renderer.setSize(n,n,false);cam.aspect=1;cam.updateProjectionMatrix();
  tile.quaternion.setFromEuler(new THREE.Euler(32*D,-30*D,0,'XYZ'));layers.forEach(m=>m.position.y=m.userData.base);
- cam.position.set(0,0,620);cam.lookAt(0,0,0);renderer.render(scene,cam);const url=canvas.toDataURL('image/png');resize();return url};
+ cam.position.set(0,0,620);cam.lookAt(0,0,0);renderer.render(scene,cam);const url=canvas.toDataURL('image/png');renderer.setPixelRatio(pr);resize();return url};
 
 let dragX=0,dragY=0,vx=0,down=null;
 canvas.addEventListener('pointerdown',e=>{started=true;down=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});
